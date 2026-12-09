@@ -122,6 +122,8 @@
   background: var(--pg-terracotta); color: var(--base); font-family: var(--font-body); font-size: .75rem; vertical-align: .1em;
 }
 .pg-criticita p { margin: 0; line-height: 1.55; }
+/* immagini subito dopo i punti critici (es. il vecchio menù di Golosandia) */
+.pg-criticita + .pg-galleria { margin-top: 2.5rem; }
 
 .pg-tenuto {
   margin-top: 2.5rem; padding: 1.5rem 1.75rem; border-radius: var(--pg-raggio);
