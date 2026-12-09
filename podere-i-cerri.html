@@ -27,6 +27,8 @@
   <link href="css/bootstrap.min.css" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css?v=17" />
+  <!-- stile comune alle pagine progetto (casi studio) -->
+  <link rel="stylesheet" href="css/progetto.css?v=1" />
 
   <script src="js/lenis.min.js"></script>
 <script>
@@ -93,86 +95,148 @@
   </header>
 
 
-  <main>
+  <main class="pg">
 
-    <!-- titolo principale per motori di ricerca e lettori di schermo: la pagina mostra solo le tavole -->
-    <h1 class="visually-hidden">Podere i Cerri: brand design per un podere</h1>
+    <!-- ===== BLOCCO: APERTURA + SCHEDA =====
+         <section> e non <header>: in style.css "header" è la navbar.
+         Il logo del podere non è un mio lavoro: la pagina mette al centro sito, brochure e social.
+         Copertina: il sito. DA ESPORTARE: sito.jpg, 1920 x 1080 px.
+         La tavola 1 (il logo sulla vigna) per ora non è nella pagina -->
+    <section class="pg-hero pg-wrap">
+      <p class="pg-eyebrow">Caso reale · Brand identity</p>
+      <h1>Podere i Cerri</h1>
+      <p class="pg-intro">Costruire intorno a un’opera</p>
 
-   <section class="progetto-galleria">
-      <div class="container-fluid progetto-serie">
+      <dl class="pg-scheda">
+        <div><dt>Settore</dt><dd>azienda vinicola</dd></div>
+        <div><dt>Luogo</dt><dd>Aulla, Lunigiana</dd></div>
+        <div><dt>Progetto</dt><dd>Brand Design per un podere</dd></div>
+      </dl>
 
-        <div class="progetto-immagine">
-          <img src="img/poderecerri/1.jpg" alt="Podere i Cerri: il logo su una vigna al tramonto" width="1920" height="1080" />
-        </div>
+      <figure class="pg-cover pg-reveal">
+        <img src="img/poderecerri/sito.jpg" alt="Podere i Cerri: il sito web" width="1920" height="1080" />
+      </figure>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-        <div class="progetto-immagine">
-          <img src="img/poderecerri/2.jpg" alt="Podere i Cerri: il brief, «Costruire intorno a un'opera»" width="1920" height="1080" />
-        </div>
 
-        <div class="progetto-immagine">
-          <img src="img/poderecerri/3.jpg" alt="Podere i Cerri: il sistema visivo nato dall'illustrazione dell'etichetta" width="1920" height="1080" />
-        </div>
+    <!-- ===== BLOCCO: TESTO (il brief) =====
+         Testo trascritto dalla tavola 2.jpg -->
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">01</span>
+        <h2>Il brief</h2>
+      </div>
+      <div>
+        <p><strong><em>Podere I Cerri</em></strong> è un’azienda vinicola familiare di Aulla, in Lunigiana, con una storia autentica ma senza una presenza online che la raccontasse. Un segno forte esisteva già: l’etichetta dei vini, un’illustrazione di Francesco Musante a cui i proprietari sono molto legati.</p>
+        <p><strong>L’obiettivo</strong> era riutilizzare quell’illustrazione come cuore dell’identità visiva e farla vivere su tutti i canali: sito, brochure dei vini, social e materiali per le serate.</p>
+        <p><strong>La sfida</strong> era trasformare un’opera nata per un’etichetta in un sistema di comunicazione coerente, senza snaturarla, parlando a un pubblico ampio: appassionati di vino, turisti e clienti della zona.</p>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-        <div class="progetto-immagine">
-          <img src="img/poderecerri/4.jpg" alt="Podere i Cerri: versioni del logo e colori del brand" width="1920" height="1080" loading="lazy" />
-        </div>
 
-        <div class="progetto-immagine">
-          <img src="img/poderecerri/5.jpg" alt="Podere i Cerri: biglietti da visita su una foto di calici" width="1920" height="1080" loading="lazy" />
-        </div>
+    <!-- ===== BLOCCO: TESTO (il sistema visivo) =====
+         Testo trascritto dalla tavola 3.jpg -->
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">02 · Il sistema visivo</span>
+        <h2>Lasciare all’opera il ruolo di protagonista</h2>
+      </div>
+      <div>
+        <p>Il punto di partenza era insieme un vincolo e una risorsa: l’illustrazione di Musante, da conservare così com’era. L’ho vettorializzata e adattata perché funzionasse anche in digitale e nei formati piccoli, e da lì ho sviluppato tutto il resto: una palette di tre colori, blu, arancio e menta, e un tono di voce caldo e narrativo, che parla di radici ed emozioni prima che di prodotti. Ne nasce un sistema che lascia all’opera il centro della scena e le costruisce intorno un linguaggio riconoscibile.</p>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-        <div class="progetto-immagine">
-          <img src="img/poderecerri/6.jpg" alt="Podere i Cerri: biglietto da visita e listino dei vini" width="1920" height="1080" loading="lazy" />
-        </div>
 
-        <div class="progetto-immagine">
-          <img src="img/poderecerri/7.jpg" alt="Podere i Cerri: cassette e scatole del vino con il logo" width="1920" height="1080" loading="lazy" />
-        </div>
+    <!-- ===== BLOCCO: IMMAGINI (l'illustrazione, 2 colonne) =====
+         DA ESPORTARE: le due immagini, 1000 x 1500 px ciascuna -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-galleria" data-colonne="2">
+        <figure class="pg-figura pg-reveal">
+          <img src="img/poderecerri/illustrazione-originale.png" alt="L'illustrazione originale di Francesco Musante per l'etichetta dei vini" width="1000" height="1500" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/poderecerri/illustrazione-vettoriale.png" alt="L'illustrazione vettorializzata e adattata per il digitale" width="1000" height="1500" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-        <div class="progetto-immagine">
-          <img src="img/poderecerri/8.jpg" alt="Podere i Cerri: il logo dell'evento «In vigna sotto le stelle»" width="1920" height="1080" loading="lazy" />
-        </div>
 
-        <div class="progetto-immagine">
+    <!-- ===== BLOCCO: COLORI =====
+         Nomi e codici HEX trascritti dalla tavola 4.jpg.
+         ATTENZIONE: il testo della tavola 3 parla di "blu, arancio e menta" -->
+    <section class="pg-section pg-wrap pg-reveal">
+      <div class="pg-colori">
+        <div class="pg-colore"><span style="--c:#400817"></span><p><strong>Burgundy</strong>HEX #400817</p></div>
+        <div class="pg-colore"><span style="--c:#f4e7d3"></span><p><strong>Bianco Sporco</strong>HEX #f4e7d3</p></div>
+        <div class="pg-colore"><span style="--c:#ea8d2f"></span><p><strong>Giallo</strong>HEX #ea8d2f</p></div>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: TESTO (la serata in vigna) =====
+         Testo trascritto dalla tavola 8.jpg -->
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">03 · Il sistema visivo</span>
+        <h2>In vigna sotto le stelle</h2>
+      </div>
+      <div>
+        <p>Per le serate estive in vigna serviva un segno proprio, capace di distinguere l’evento senza staccarlo dall’identità del podere. Il nome gioca su un contrasto. “In”, scritto a mano, che riprende lo script del logo e la stella, mentre “Vigna sotto le stelle”, in un serif pieno, mantiene il tono del brand.</p>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: MOCKUP (immagini statiche una sotto l'altra) =====
+         Prima brochure e social, poi il resto.
+         DA ESPORTARE: logo-in-vigna.png, 1600 x 900 px -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-galleria" data-colonne="1">
+        <figure class="pg-figura pg-reveal">
+          <img src="img/poderecerri/6.jpg" alt="Podere i Cerri: biglietto da visita e brochure dei vini" width="1920" height="1080" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
           <img src="img/poderecerri/9.jpg" alt="Podere i Cerri: la serata in vigna e i post per Instagram" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <!-- DA RIMETTERE: qui c'era il mockup img/poderecerri/10.jpg, non ancora pronto.
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/poderecerri/logo-in-vigna.png" alt="Il logo dell'evento «In vigna sotto le stelle»" width="1600" height="900" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/poderecerri/5.jpg" alt="Podere i Cerri: biglietti da visita su una foto di calici" width="1920" height="1080" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/poderecerri/7.jpg" alt="Podere i Cerri: cassette e scatole del vino con l'illustrazione" width="1920" height="1080" loading="lazy" />
+        </figure>
+        <!-- DA RIMETTERE: il mockup img/poderecerri/10.jpg, non ancora pronto.
              Quando c'è il file, rimetti questo blocco:
-        <div class="progetto-immagine">
+        <figure class="pg-figura pg-reveal">
           <img src="img/poderecerri/10.jpg" alt="Podere i Cerri: l'identità applicata in un mockup" width="1920" height="1080" loading="lazy" />
-        </div>
+        </figure>
         -->
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
 
-    
-
+    <!-- ===== BLOCCO: CONTATTO + PROGETTO PRECEDENTE / SUCCESSIVO =====
+         Ordine dei progetti come nello slider della home -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-cta pg-reveal">
+        <h2>Ti piacerebbe un lavoro così per la tua attività?</h2>
+        <a class="pg-bottone" href="index.html#form">Facciamo una chiacchierata</a>
       </div>
     </section>
 
-
-    
-
-     <!-- navigazione tra progetti -->
-  <nav class="progetto-nav">
-    <div class="container-fluid">
-      <div class="progetto-nav-content">
-
-        <a href="progetti.html" class="progetto-nav-link nav-prev">
-          <span class="nav-freccia">←</span>
-          <span>Torna al portfolio</span>
-        </a>
-
-        <a href="locandamagno.html" class="progetto-nav-link nav-next">
-          <span>Locanda Magno</span>
-          <span class="nav-freccia">→</span>
-        </a>
-
-      </div>
-    </div>
-  </nav>
-
-
+    <nav class="pg-wrap pg-nav" aria-label="Altri progetti">
+      <a href="raw.html"><small>← Precedente</small><strong>Raw</strong></a>
+      <a class="succ" href="locandamagno.html"><small>Successivo →</small><strong>Locanda Magno</strong></a>
+    </nav>
+    <!-- ===== FINE BLOCCO ===== -->
 
   </main>
 
@@ -247,5 +311,7 @@
 
 
   <script src="js/menu.js?v=3"></script>
+  <!-- pagine progetto: slider prima/dopo e comparsa dei blocchi allo scorrimento -->
+  <script src="js/progetto.js?v=1" defer></script>
 </body>
 </html>

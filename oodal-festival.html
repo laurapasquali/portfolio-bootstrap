@@ -27,6 +27,8 @@
   <link href="css/bootstrap.min.css" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css?v=17" />
+  <!-- stile comune alle pagine progetto (casi studio) -->
+  <link rel="stylesheet" href="css/progetto.css?v=1" />
 
   <script src="js/lenis.min.js"></script>
 <script>
@@ -93,76 +95,152 @@
   </header>
 
 
-  <main>
+  <main class="pg">
 
-    <!-- titolo principale per motori di ricerca e lettori di schermo: la pagina mostra solo le tavole -->
-    <h1 class="visually-hidden">Oodal Festival: identità visiva per un festival musicale</h1>
+    <!-- ===== BLOCCO: APERTURA + SCHEDA =====
+         <section> e non <header>: in style.css "header" è la navbar.
+         Etichetta come nella tavola 2 ("Case study universitario"): da confermare -->
+    <section class="pg-hero pg-wrap">
+      <p class="pg-eyebrow">Case study universitario · Brand identity</p>
+      <h1>Oodal Festival</h1>
+      <p class="pg-intro">Un festival da far nascere</p>
 
-   <section class="progetto-galleria">
-      <div class="container-fluid progetto-serie">
+      <dl class="pg-scheda">
+        <div><dt>Settore</dt><dd>festival musicale</dd></div>
+        <div><dt>Progetto</dt><dd>Identità visiva per un festival musicale</dd></div>
+      </dl>
 
-        <div class="progetto-immagine">
-          <img src="img/oodal-festival/1.jpg" alt="Oodal Festival: il logo sul palco di un concerto" width="1920" height="1080" />
-        </div>
+      <figure class="pg-cover pg-reveal">
+        <img src="img/oodal-festival/1.jpg" alt="Oodal Festival: il logo sul palco di un concerto" width="1920" height="1080" />
+      </figure>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-        <div class="progetto-immagine">
-          <img src="img/oodal-festival/2.jpg" alt="Oodal Festival: il brief, «Un festival da far nascere»" width="1920" height="1080" />
-        </div>
 
-        <div class="progetto-immagine">
-          <img src="img/oodal-festival/3.jpg" alt="Oodal Festival: il logo e la sua costruzione" width="1920" height="1080" />
-        </div>
+    <!-- ===== BLOCCO: TESTO (il brief) =====
+         Testo trascritto dalla tavola 2.jpg -->
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">01</span>
+        <h2>Il brief</h2>
+      </div>
+      <div>
+        <p><strong>L’obbiettivo</strong> è dare un volto a un festival che ancora non esiste: nessun logo, nessun colore, nessuna voce, solo un’idea di cultura e amore da celebrare e un nome, <strong><em>Oodal</em></strong>, preso in prestito dalla lingua tamil.</p>
+        <p><strong>La sfida</strong> era costruire un’identità capace di evocare movimento, comunità e festa fin dal primo sguardo, parlando a un pubblico che del festival non sa ancora nulla. Tutto da inventare, partendo dal nome.</p>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-        <div class="progetto-immagine">
-          <img src="img/oodal-festival/4.jpg" alt="Oodal Festival: il concept visivo: figure che danzano e palette di colori" width="1920" height="1080" loading="lazy" />
-        </div>
 
-        <div class="progetto-immagine">
+    <!-- ===== BLOCCO: TESTO (il logo) =====
+         Testo trascritto dalla tavola 3.jpg -->
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">02 · Il logo</span>
+        <h2>Un’identità che non si guarda: si balla.</h2>
+      </div>
+      <div>
+        <p>Il logotipo di Oodal parte dal suono del nome: le due “O” iniziali, lette di seguito, si fondono in una “U”. Questa fusione diventa il principio grafico, con lettere bold e arrotondate che si sovrappongono e si compenetrano come figure fluide in movimento. Il logo diventa così una metafora del festival stesso: persone che si incontrano e, attraverso la musica, diventano una cosa sola.</p>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: IMMAGINI DEL LOGO (2 colonne) =====
+         DA ESPORTARE: le due immagini, 1600 x 900 px ciascuna -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-galleria" data-colonne="2">
+        <figure class="pg-figura pg-reveal">
+          <img src="img/oodal-festival/logo.png" alt="Il logo di Oodal Festival" width="1600" height="900" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/oodal-festival/logo-area-di-rispetto.png" alt="Costruzione e area di rispetto del logo" width="1600" height="900" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: TESTO (il concept visivo e il colore) =====
+         Testo trascritto dalla tavola 4.jpg -->
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">03</span>
+        <h2>Il concept visivo</h2>
+      </div>
+      <div>
+        <p>Il <strong>concept visivo</strong> nasce dal desiderio di esprimere connessione, movimento collettivo e gioia in modo viscerale. Il riferimento è <em>La Danza di Matisse</em>, con le sue figure in cerchio che si tengono per mano: la silhouette è stata reinterpretata in chiave contemporanea come sistema di illustrazioni piatte e dinamiche, adattabili a formati diversi. Ridotte a sagome pure, le figure reggono anche colori molto saturi senza perdere leggibilità.</p>
+        <p>Il <strong>colore</strong> è centrale nel progetto: una palette di sei tinte ad alta intensità esprime la gioia, l’energia e la varietà culturale del festival. Ogni formato ne usa solo una combinazione, così da garantire varietà senza perdere coerenza.</p>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: IMMAGINE DEL CONCEPT =====
+         DA ESPORTARE: figure-danza.png, 1600 x 1100 px -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-galleria" data-colonne="1">
+        <figure class="pg-figura pg-reveal">
+          <img src="img/oodal-festival/figure-danza.png" alt="Le figure danzanti in cerchio, reinterpretate dalla Danza di Matisse" width="1600" height="1100" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: COLORI =====
+         Codici HEX trascritti dalla tavola 4.jpg (nella tavola i colori non hanno un nome) -->
+    <section class="pg-section pg-wrap pg-reveal">
+      <div class="pg-colori">
+        <div class="pg-colore"><span style="--c:#E51C36"></span><p>HEX #E51C36</p></div>
+        <div class="pg-colore"><span style="--c:#E6007E"></span><p>HEX #E6007E</p></div>
+        <div class="pg-colore"><span style="--c:#66287D"></span><p>HEX #66287D</p></div>
+        <div class="pg-colore"><span style="--c:#3666AF"></span><p>HEX #3666AF</p></div>
+        <div class="pg-colore"><span style="--c:#7BCAD8"></span><p>HEX #7BCAD8</p></div>
+        <div class="pg-colore"><span style="--c:#CAD400"></span><p>HEX #CAD400</p></div>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: MOCKUP (immagini statiche una sotto l'altra) ===== -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-galleria" data-colonne="1">
+        <figure class="pg-figura pg-reveal">
           <img src="img/oodal-festival/5.jpg" alt="Oodal Festival: illustrazioni, logo e foto del festival" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
+        </figure>
+        <figure class="pg-figura pg-reveal">
           <img src="img/oodal-festival/6.jpg" alt="Oodal Festival: il manifesto su un cartellone stradale" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
+        </figure>
+        <figure class="pg-figura pg-reveal">
           <img src="img/oodal-festival/7.jpg" alt="Oodal Festival: manifesti dei concerti su un muro" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
+        </figure>
+        <figure class="pg-figura pg-reveal">
           <img src="img/oodal-festival/8.jpg" alt="Oodal Festival: bandiere e biglietti dell'evento" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
+        </figure>
+        <figure class="pg-figura pg-reveal">
           <img src="img/oodal-festival/9.jpg" alt="Oodal Festival: borsa di tela, post per Instagram e pass" width="1920" height="1080" loading="lazy" />
-        </div>
+        </figure>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-    
 
+    <!-- ===== BLOCCO: CONTATTO + PROGETTO PRECEDENTE / SUCCESSIVO =====
+         Ordine dei progetti come nello slider della home: Oodal è il primo,
+         quindi il precedente è l'ultimo (come lo slider, che gira in tondo) -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-cta pg-reveal">
+        <h2>Ti piacerebbe un lavoro così per la tua attività?</h2>
+        <a class="pg-bottone" href="index.html#form">Facciamo una chiacchierata</a>
       </div>
     </section>
 
-
-     <!-- navigazione tra progetti -->
-  <nav class="progetto-nav">
-    <div class="container-fluid">
-      <div class="progetto-nav-content">
-
-        <a href="progetti.html" class="progetto-nav-link nav-prev">
-          <span class="nav-freccia">←</span>
-          <span>Torna al portfolio</span>
-        </a>
-
-        <a href="raw.html" class="progetto-nav-link nav-next">
-          <span>Raw-Bottega Tipografica</span>
-          <span class="nav-freccia">→</span>
-        </a>
-
-      </div>
-    </div>
-  </nav>
-
-
+    <nav class="pg-wrap pg-nav" aria-label="Altri progetti">
+      <a href="golosandia.html"><small>← Precedente</small><strong>Golosandia</strong></a>
+      <a class="succ" href="raw.html"><small>Successivo →</small><strong>Raw</strong></a>
+    </nav>
+    <!-- ===== FINE BLOCCO ===== -->
 
   </main>
 
@@ -237,5 +315,7 @@
 
 
   <script src="js/menu.js?v=3"></script>
+  <!-- pagine progetto: slider prima/dopo e comparsa dei blocchi allo scorrimento -->
+  <script src="js/progetto.js?v=1" defer></script>
 </body>
 </html>

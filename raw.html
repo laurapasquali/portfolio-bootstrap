@@ -27,6 +27,8 @@
   <link href="css/bootstrap.min.css" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css?v=17" />
+  <!-- stile comune alle pagine progetto (casi studio) -->
+  <link rel="stylesheet" href="css/progetto.css?v=1" />
 
   <script src="js/lenis.min.js"></script>
 <script>
@@ -93,86 +95,181 @@
   </header>
 
 
-  <main>
+  <main class="pg">
 
-    <!-- titolo principale per motori di ricerca e lettori di schermo: la pagina mostra solo le tavole -->
-    <h1 class="visually-hidden">Raw: branding per una bottega tipografica</h1>
+    <!-- ===== BLOCCO: APERTURA + SCHEDA =====
+         <section> e non <header>: in style.css "header" è la navbar.
+         Etichetta come nella tavola 2 ("Case study universitario"): da confermare -->
+    <section class="pg-hero pg-wrap">
+      <p class="pg-eyebrow">Case study universitario · Brand identity</p>
+      <h1>Raw</h1>
+      <p class="pg-intro">Una bottega tutta da immaginare</p>
 
-   
-    <section class="progetto-galleria">
-      <div class="container-fluid progetto-serie">
+      <dl class="pg-scheda">
+        <div><dt>Settore</dt><dd>bottega tipografica</dd></div>
+        <div><dt>Progetto</dt><dd>Branding per una bottega tipografica</dd></div>
+      </dl>
 
-        <div class="progetto-immagine">
-          <img src="img/raw/1.jpg" alt="Raw: il logo della bottega tipografica" width="1920" height="1080" />
-        </div>
+      <figure class="pg-cover pg-reveal">
+        <img src="img/raw/1.jpg" alt="Raw: il logo della bottega tipografica" width="1920" height="1080" />
+      </figure>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-        <div class="progetto-immagine">
-          <img src="img/raw/2.jpg" alt="Raw: il brief, «Una bottega tutta da immaginare»" width="1920" height="1080" />
-        </div>
 
-        <div class="progetto-immagine">
-          <img src="img/raw/3.jpg" alt="Raw: naming, tono di voce, target e parole chiave" width="1920" height="1080" />
-        </div>
+    <!-- ===== BLOCCO: TESTO (il brief) =====
+         Testo trascritto dalla tavola 2.jpg -->
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">01</span>
+        <h2>Il brief</h2>
+      </div>
+      <div>
+        <p><strong><em>RAW</em></strong> nasceva come idea prima ancora che come nome: una bottega tipografica che mette la materia al centro, dove la stampa non è un servizio ma un gesto. Carta, inchiostro, pressione, la traccia delle mani che lavorano.</p>
+        <p><strong>La sfida</strong> era dare forma visiva a un progetto che rifiuta la perfezione artificiale e celebra l’imperfezione intenzionale, parlando a designer, studi creativi e a chi riconosce il valore del processo, non solo del risultato. Servivano un nome e un’identità capaci di raccontare tutto questo al primo sguardo: l’autenticità del pezzo unico, la lentezza come forma di qualità, il dialogo tra tradizione artigiana e design contemporaneo.</p>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-        <div class="progetto-immagine">
-          <img src="img/raw/4.jpg" alt="Raw: il logo e la sua costruzione" width="1920" height="1080" loading="lazy" />
-        </div>
 
-        <div class="progetto-immagine">
-          <img src="img/raw/5.jpg" alt="Raw: versioni del logo e colori del brand" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
-          <img src="img/raw/6.jpg" alt="Raw: carta, caratteri mobili e strumenti di stampa" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
-          <img src="img/raw/7.jpg" alt="Raw: l'insegna sulla vetrina della bottega" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
-          <img src="img/raw/8.jpg" alt="Raw: biglietti da visita stampati in rosso e nero" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
-          <img src="img/raw/9.jpg" alt="Raw: cavalletto, pieghevole e timbro con il logo" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
-          <img src="img/raw/10.jpg" alt="Raw: furgone, borsa di tela, quaderni e grembiule con il logo" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
-          <img src="img/raw/11.jpg" alt="Raw: il profilo Instagram" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
-          <img src="img/raw/12.jpg" alt="Raw: le pagine del sito web" width="1920" height="1080" loading="lazy" />
-        </div>
-
+    <!-- ===== BLOCCHI: TESTO (naming, tono di voce, target, parole chiave) =====
+         Testi trascritti dalla tavola 3.jpg -->
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">02</span>
+        <h2>Naming</h2>
+      </div>
+      <div>
+        <p>RAW esprime l’essenza autentica del progetto: la materia allo stato originario e il gesto artigiano non filtrato, qualcosa di vivo e sincero. “Bottega Tipografica” lo radica in una tradizione di mani, strumenti e sapere tramandato, dove la materia prende forma attraverso il gesto.</p>
       </div>
     </section>
 
-     <!-- navigazione tra progetti -->
-  <nav class="progetto-nav">
-    <div class="container-fluid">
-      <div class="progetto-nav-content">
-
-        <a href="progetti.html" class="progetto-nav-link nav-prev">
-          <span class="nav-freccia">←</span>
-          <span>Torna al portfolio</span>
-        </a>
-
-        <a href="podere-i-cerri.html" class="progetto-nav-link nav-next">
-          <span>Podere I Cerri</span>
-          <span class="nav-freccia">→</span>
-        </a>
-
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">03</span>
+        <h2>Tono di voce</h2>
       </div>
-    </div>
-  </nav>
+      <div>
+        <p>Ironico, diretto e consapevole: gioca con termini tecnici e doppi sensi del mondo della stampa senza perdere credibilità. Frasi brevi, umane, a volte volutamente “imperfette”. Leggero nel modo di parlare, serio nel lavoro.</p>
+      </div>
+    </section>
+
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">04</span>
+        <h2>Target</h2>
+      </div>
+      <div>
+        <p>Un pubblico curioso che dà valore al processo oltre che al risultato: designer, illustratori e art director; brand, studi creativi e realtà culturali in cerca di soluzioni non standardizzate; aziende e professionisti attenti ad artigianalità e sostenibilità.</p>
+      </div>
+    </section>
+
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">05</span>
+        <h2>Parole chiave</h2>
+      </div>
+      <div>
+        <ul class="pg-punti">
+          <li>Matericità</li>
+          <li>Lentezza intenzionale</li>
+          <li>Dialogo tra tradizione e design</li>
+        </ul>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCHI ===== -->
 
 
+    <!-- ===== BLOCCO: TESTO (il logo) =====
+         Testo trascritto dalla tavola 4.jpg -->
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">06 · Il logo</span>
+        <h2>La materia allo stato puro.</h2>
+      </div>
+      <div>
+        <p>Il progetto parte dal nome RAW, “grezzo”, inteso come materia allo stato originario. L’identità è pensata per essere sensoriale oltre che visiva: il logo conserva la traccia autentica del gesto manuale, in contrasto con la perfezione digitale, mentre “Bottega Tipografica” lega il brand alla tradizione artigiana. Carattere e texture evocano la pressione della stampa e la fibra della carta, per trasmettere manualità e presenza ancora prima delle parole. Il risultato è un sistema che non accelera il processo, ma lo perfeziona.</p>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: IMMAGINI DEL LOGO (2 colonne) =====
+         DA ESPORTARE: le quattro immagini, 1600 x 900 px ciascuna -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-galleria" data-colonne="2">
+        <figure class="pg-figura pg-reveal">
+          <img src="img/raw/logo.png" alt="Il logo di Raw, Bottega Tipografica" width="1600" height="900" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/raw/logo-costruzione.png" alt="La costruzione del logo con le proporzioni tra nome e payoff" width="1600" height="900" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/raw/logo-colori.png" alt="Il logo di Raw in rosso e nero" width="1600" height="900" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/raw/timbro.png" alt="Il timbro rotondo con la R di Raw" width="1600" height="900" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: COLORI =====
+         Nomi e codici HEX trascritti dalla tavola 5.jpg -->
+    <section class="pg-section pg-wrap pg-reveal">
+      <div class="pg-colori">
+        <div class="pg-colore"><span style="--c:#2b2a2c"></span><p><strong>Neutral Black C</strong>HEX #2b2a2c</p></div>
+        <div class="pg-colore"><span style="--c:#e5e2df"></span><p><strong>Cool Gray 1 C</strong>HEX #e5e2df</p></div>
+        <div class="pg-colore"><span style="--c:#e73439"></span><p><strong>1788 C</strong>HEX #e73439</p></div>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: MOCKUP (immagini statiche una sotto l'altra) ===== -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-galleria" data-colonne="1">
+        <figure class="pg-figura pg-reveal">
+          <img src="img/raw/6.jpg" alt="Raw: carta, caratteri mobili e strumenti di stampa" width="1920" height="1080" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/raw/7.jpg" alt="Raw: l'insegna sulla vetrina della bottega" width="1920" height="1080" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/raw/8.jpg" alt="Raw: biglietti da visita stampati in rosso e nero" width="1920" height="1080" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/raw/9.jpg" alt="Raw: cavalletto, pieghevole e timbro con il logo" width="1920" height="1080" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/raw/10.jpg" alt="Raw: furgone, borsa di tela, quaderni e grembiule con il logo" width="1920" height="1080" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/raw/11.jpg" alt="Raw: il profilo Instagram" width="1920" height="1080" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/raw/12.jpg" alt="Raw: le pagine del sito web" width="1920" height="1080" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: CONTATTO + PROGETTO PRECEDENTE / SUCCESSIVO =====
+         Ordine dei progetti come nello slider della home -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-cta pg-reveal">
+        <h2>Ti piacerebbe un lavoro così per la tua attività?</h2>
+        <a class="pg-bottone" href="index.html#form">Facciamo una chiacchierata</a>
+      </div>
+    </section>
+
+    <nav class="pg-wrap pg-nav" aria-label="Altri progetti">
+      <a href="oodal-festival.html"><small>← Precedente</small><strong>Oodal Festival</strong></a>
+      <a class="succ" href="podere-i-cerri.html"><small>Successivo →</small><strong>Podere i Cerri</strong></a>
+    </nav>
+    <!-- ===== FINE BLOCCO ===== -->
 
   </main>
 
@@ -247,5 +344,7 @@
 
 
   <script src="js/menu.js?v=3"></script>
+  <!-- pagine progetto: slider prima/dopo e comparsa dei blocchi allo scorrimento -->
+  <script src="js/progetto.js?v=1" defer></script>
 </body>
 </html>
