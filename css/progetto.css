@@ -1,0 +1,314 @@
+/* =========================================================
+   PROGETTO.CSS — stile comune a tutte le pagine progetto (casi studio)
+   Un solo file per tutti i casi studio: se cambi qui,
+   cambiano tutte le pagine. Si carica DOPO style.css.
+   Adattato dal modello: colori e font presi dalle variabili
+   di style.css, breakpoint del sito (768px e 1200px), margini
+   laterali come le altre sezioni (1.25rem mobile, 10% desktop).
+   ========================================================= */
+
+/* ---------- 1. Colori e misure ----------
+   Collegati alle variabili di :root in style.css */
+:root {
+  --pg-crema: var(--base);
+  --pg-carta: var(--base-scuro);          /* fondo dei riquadri (logo, colori, prima/dopo) */
+  --pg-bordeaux: var(--burgundy);
+  --pg-terracotta: var(--terracotta);
+  --pg-oliva: var(--verde);
+  --pg-blu: var(--navy);
+  --pg-inchiostro: var(--burgundy);       /* colore del testo */
+  --pg-linea: color-mix(in srgb, var(--burgundy) 15%, transparent);
+  --pg-velo: color-mix(in srgb, var(--burgundy) 75%, transparent);  /* etichette "Prima" / "Dopo" */
+
+  --pg-gap: clamp(1rem, 3vw, 2rem);
+  --pg-sezione: clamp(4rem, 10vw, 8rem); /* spazio tra le sezioni */
+  --pg-raggio: 12px;                      /* come le immagini delle altre pagine progetto */
+}
+
+.pg {
+  background: var(--pg-crema);
+  color: var(--pg-inchiostro);
+  font-family: var(--font-body);
+}
+.pg h1, .pg h2, .pg h3, .pg-citazione blockquote {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+.pg img, .pg video { display: block; max-width: 100%; height: auto; }
+
+/* margini laterali uguali alle altre sezioni del sito */
+.pg-wrap { margin-inline: 1.25rem; }
+@media (min-width: 1200px) { .pg-wrap { margin-inline: 10%; } }
+
+.pg-section { padding-block: calc(var(--pg-sezione) / 2); }
+
+/* ---------- 2. Apertura e scheda ----------
+   È la prima sezione della pagina: parte sotto la navbar */
+.pg-hero { padding-block: calc(var(--nav-height) + 2rem) calc(var(--pg-sezione) / 2); }
+@media (min-width: 1200px) { .pg-hero { padding-top: calc(var(--nav-height) + 5rem); } }
+.pg-eyebrow {
+  font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--pg-terracotta); margin: 0 0 1rem;
+}
+.pg-hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4.5rem); line-height: 1.02;
+  margin: 0 0 1.25rem; color: var(--pg-bordeaux);
+}
+.pg-intro { font-size: clamp(1.05rem, 1.6vw, 1.3rem); max-width: 42ch; margin: 0; }
+
+.pg-scheda {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.25rem; margin: 2.5rem 0 0; padding: 1.5rem 0 0;
+  border-top: 1px solid var(--pg-linea);
+}
+.pg-scheda dt { font-size: .75rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin-bottom: .3rem; }
+.pg-scheda dd { margin: 0; font-weight: 600; }
+
+.pg-cover { margin: 3rem 0 0; border-radius: var(--pg-raggio); overflow: hidden; }
+
+/* ---------- 3. Sezione di testo numerata ---------- */
+.pg-testo { display: grid; grid-template-columns: 1fr; gap: 1rem 3rem; }
+@media (min-width: 768px) { .pg-testo { grid-template-columns: 1fr 2fr; } }
+.pg-num { font-size: .85rem; color: var(--pg-terracotta); letter-spacing: .1em; display: block; margin-bottom: .4rem; }
+.pg-testo h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; margin: 0; color: var(--pg-bordeaux); }
+.pg-testo p { margin: 0 0 1em; max-width: 62ch; line-height: 1.65; }
+.pg-punti { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+.pg-punti li { padding-left: 1.4rem; position: relative; line-height: 1.5; }
+.pg-punti li::before { content: ""; position: absolute; left: 0; top: .6em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--pg-terracotta); }
+
+
+/* ---------- 3b. Il logo di partenza (per i restyling) ---------- */
+.pg-partenza-logo {
+  position: relative; margin: 2rem 0 0; padding: clamp(2rem, 6vw, 4.5rem);
+  background: var(--pg-carta); border-radius: var(--pg-raggio);
+  display: grid; place-items: center;
+}
+.pg-partenza-logo .pg-logo-box { position: relative; width: min(100%, 520px); }
+/* multiply: il fondo bianco dell'immagine si fonde con il riquadro crema */
+.pg-partenza-logo img { width: 100%; mix-blend-mode: multiply; }
+.pg-partenza-logo figcaption {
+  position: absolute; left: 1rem; top: 1rem; padding: .3rem .7rem; border-radius: 99px;
+  background: var(--pg-velo); color: var(--base); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+}
+/* numerini sopra il logo: posizione in % con --x e --y */
+.pg-pin {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+  width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--pg-terracotta); color: var(--base); font-size: .85rem; font-weight: 700;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--terracotta) 25%, transparent);
+}
+
+/* mobile: i punti uno sotto l'altro, separati da una linea orizzontale;
+   tablet: 2 colonne, senza linee;
+   desktop: tutti i punti su una riga, separati da una linea verticale */
+.pg-criticita {
+  list-style: none; margin: 2.5rem 0 0; padding: 0; counter-reset: critica;
+  display: grid; grid-template-columns: 1fr; gap: 2rem 0;
+}
+.pg-criticita li { counter-increment: critica; padding: 0 0 1.5rem; border-bottom: 1px solid var(--pg-linea); }
+@media (min-width: 768px) {
+  .pg-criticita { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 3rem; }
+  .pg-criticita li { padding: 0; border-bottom: 0; }
+}
+@media (min-width: 1200px) {
+  .pg-criticita { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2rem 0; }
+  .pg-criticita li { padding: 0 1.5rem; border-left: 1px solid var(--pg-linea); }
+  .pg-criticita li:first-child { border-left: 0; padding-left: 0; }
+}
+.pg-criticita h3 { font-size: 1.05rem; margin: 0 0 .5rem; color: var(--pg-bordeaux); }
+.pg-criticita h3::before {
+  content: counter(critica); display: inline-grid; place-items: center;
+  width: 1.5rem; height: 1.5rem; margin-right: .5rem; border-radius: 50%;
+  background: var(--pg-terracotta); color: var(--base); font-family: var(--font-body); font-size: .75rem; vertical-align: .1em;
+}
+.pg-criticita p { margin: 0; line-height: 1.55; }
+
+.pg-tenuto {
+  margin-top: 2.5rem; padding: 1.5rem 1.75rem; border-radius: var(--pg-raggio);
+  background: color-mix(in srgb, var(--verde) 12%, transparent);
+}
+.pg-tenuto h3 { margin: 0 0 .6rem; font-size: 1.05rem; color: var(--pg-oliva); }
+.pg-tenuto ul { margin: 0; padding-left: 1.2rem; line-height: 1.6; }
+
+/* ---------- 4. Prima / dopo ---------- */
+.pg-ba {
+  --pos: 50%;
+  position: relative; overflow: hidden; border-radius: var(--pg-raggio);
+  user-select: none; touch-action: pan-y; background: var(--pg-carta);
+}
+.pg-ba img { width: 100%; pointer-events: none; }
+.pg-ba .pg-ba-prima {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+.pg-ba-linea {
+  position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px;
+  background: var(--pg-carta); transform: translateX(-1px); pointer-events: none;
+}
+.pg-ba-linea::after {
+  content: "⟷"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--pg-carta); color: var(--pg-bordeaux); font-size: 1.2rem;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--burgundy) 18%, transparent);
+}
+.pg-ba input[type="range"] {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  opacity: 0; cursor: ew-resize;
+}
+.pg-ba input[type="range"]:focus-visible + .pg-ba-linea::after { outline: 3px solid var(--pg-terracotta); outline-offset: 3px; }
+.pg-ba-etichetta {
+  position: absolute; top: 1rem; padding: .3rem .7rem; border-radius: 99px;
+  background: var(--pg-velo); color: var(--base); font-size: .75rem; letter-spacing: .1em;
+  text-transform: uppercase; pointer-events: none;
+}
+.pg-ba-etichetta.sx { left: 1rem; }
+.pg-ba-etichetta.dx { right: 1rem; }
+
+/* ---------- 5. Immagini e galleria (per le immagini che hai già) ---------- */
+.pg-figura { margin: 0; }
+.pg-figura img, .pg-figura video { width: 100%; border-radius: var(--pg-raggio); }
+.pg-figura figcaption, .pg-didascalia { font-size: .9rem; opacity: .7; margin: .7rem 0 0; }
+
+.pg-galleria { display: grid; gap: var(--pg-gap); grid-template-columns: 1fr; }
+@media (min-width: 768px) {
+  .pg-galleria[data-colonne="2"] { grid-template-columns: repeat(2, 1fr); }
+  .pg-galleria[data-colonne="3"] { grid-template-columns: repeat(3, 1fr); }
+}
+.pg-galleria .pg-largo { grid-column: 1 / -1; }
+
+/* ---------- 5b. Carrellata orizzontale (mockup statici) ----------
+   Va fuori da .pg-wrap: i margini interni ripetono quelli del sito */
+.pg-carrellata-wrap { position: relative; }
+.pg-carrellata {
+  display: flex; gap: var(--pg-gap); overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth; padding: 0 1.25rem 1rem; margin: 0; list-style: none;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: thin; scrollbar-color: var(--pg-terracotta) transparent;
+}
+.pg-carrellata > li { flex: 0 0 86%; scroll-snap-align: start; margin: 0; }
+@media (min-width: 768px) { .pg-carrellata > li { flex-basis: min(78%, 760px); } }
+@media (min-width: 1200px) { .pg-carrellata { padding-inline: 10%; scroll-padding-inline: 10%; } }
+.pg-carrellata img { width: 100%; border-radius: var(--pg-raggio); }
+.pg-carrellata figcaption { font-size: .9rem; opacity: .7; margin-top: .6rem; }
+.pg-carrellata-frecce { display: flex; justify-content: flex-end; gap: .6rem; margin-bottom: 1rem; }
+.pg-carrellata-frecce button {
+  width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 1px solid var(--pg-bordeaux);
+  background: transparent; color: var(--pg-bordeaux); font-size: 1.1rem; cursor: pointer;
+}
+.pg-carrellata-frecce button:hover { background: var(--pg-bordeaux); color: var(--pg-carta); }
+.pg-carrellata-frecce button:disabled { opacity: .3; cursor: default; background: transparent; color: var(--pg-bordeaux); }
+
+/* ---------- 6. Colori del progetto ----------
+   Qui gli HEX sono scritti nell'HTML (style="--c:…") perché sono
+   i colori del cliente, non quelli del sito */
+.pg-colori { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--pg-gap); }
+.pg-colore { border-radius: var(--pg-raggio); overflow: hidden; background: var(--pg-carta); }
+.pg-colore span { display: block; aspect-ratio: 4 / 3; background: var(--c); box-shadow: inset 0 0 0 1px var(--pg-linea); }
+.pg-colore p { margin: 0; padding: .8rem 1rem; font-size: .85rem; line-height: 1.5; }
+.pg-colore strong { display: block; font-size: .95rem; }
+
+/* ---------- 7. Scatola 3D che gira con lo scroll ----------
+   Misure in "unità": scrivile nell'HTML con le proporzioni vere
+   della scatola (es. 300 x 120 x 200). */
+.pg-scatola-scena {
+  perspective: 1400px; display: grid; place-items: center;
+  min-height: calc(var(--h) * var(--u) + var(--d) * var(--u) + 140px);
+  --u: .62px;
+}
+@media (min-width: 768px) { .pg-scatola-scena { --u: 1px; } }
+.pg-scatola {
+  position: relative; transform-style: preserve-3d;
+  width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+  transform: rotateX(-16deg) rotateY(calc(-40deg + var(--p, .5) * 260deg));
+  will-change: transform;
+}
+.pg-scatola > img {
+  position: absolute; left: 50%; top: 50%; object-fit: cover;
+  backface-visibility: hidden; max-width: none;
+}
+.pg-scatola .fronte, .pg-scatola .retro {
+  width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+  margin: calc(var(--h) * var(--u) / -2) 0 0 calc(var(--w) * var(--u) / -2);
+}
+.pg-scatola .fronte { transform: translateZ(calc(var(--d) * var(--u) / 2)); }
+.pg-scatola .retro  { transform: rotateY(180deg) translateZ(calc(var(--d) * var(--u) / 2)); }
+.pg-scatola .destra, .pg-scatola .sinistra {
+  width: calc(var(--d) * var(--u)); height: calc(var(--h) * var(--u));
+  margin: calc(var(--h) * var(--u) / -2) 0 0 calc(var(--d) * var(--u) / -2);
+}
+.pg-scatola .destra   { transform: rotateY(90deg)  translateZ(calc(var(--w) * var(--u) / 2)); }
+.pg-scatola .sinistra { transform: rotateY(-90deg) translateZ(calc(var(--w) * var(--u) / 2)); }
+.pg-scatola .sopra, .pg-scatola .sotto {
+  width: calc(var(--w) * var(--u)); height: calc(var(--d) * var(--u));
+  margin: calc(var(--d) * var(--u) / -2) 0 0 calc(var(--w) * var(--u) / -2);
+}
+.pg-scatola .sopra { transform: rotateX(90deg)  translateZ(calc(var(--h) * var(--u) / 2)); }
+.pg-scatola .sotto { transform: rotateX(-90deg) translateZ(calc(var(--h) * var(--u) / 2)); }
+
+/* ---------- 8. Menù a tre ante che si apre con lo scroll ---------- */
+.pg-menu3-scena { perspective: 1800px; display: grid; place-items: center; padding-block: 2rem; }
+.pg-menu3 {
+  /* 0 = chiuso, 1 = aperto. Si apre prima la copertina (sx), poi l'anta destra */
+  --apertura-sx: clamp(0, calc((var(--p, 1) - .2) * 4.5), 1);
+  --apertura-dx: clamp(0, calc((var(--p, 1) - .36) * 4.5), 1);
+  position: relative; width: min(100%, 960px); aspect-ratio: 630 / 297; /* tre fogli A4 verticali affiancati */
+  transform-style: preserve-3d;
+}
+.pg-menu3-anta {
+  position: absolute; top: 0; width: 33.334%; height: 100%;
+  transform-style: preserve-3d;
+}
+.pg-menu3-anta img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  backface-visibility: hidden; max-width: none;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--burgundy) 12%, transparent);
+}
+.pg-menu3-anta .esterno { transform: rotateY(180deg); }
+.pg-menu3-anta.centro { left: 33.333%; }
+/* l'anta sinistra (copertina) sta sopra: è sollevata di qualche px quando è chiusa */
+.pg-menu3-anta.sx {
+  left: 0; transform-origin: right center;
+  transform: translateZ(calc((1 - var(--apertura-sx)) * 4px)) rotateY(calc((1 - var(--apertura-sx)) * 180deg));
+}
+.pg-menu3-anta.dx {
+  left: 66.666%; transform-origin: left center;
+  transform: translateZ(calc((1 - var(--apertura-dx)) * 2px)) rotateY(calc((1 - var(--apertura-dx)) * -180deg));
+}
+
+/* ---------- 9. Citazione del cliente ---------- */
+.pg-citazione { margin: 0; text-align: center; }
+.pg-citazione blockquote {
+  margin: 0 auto; max-width: 30ch;
+  font-size: clamp(1.5rem, 3.4vw, 2.5rem); line-height: 1.25; color: var(--pg-bordeaux);
+}
+.pg-citazione figcaption { margin-top: 1.25rem; font-size: .95rem; }
+.pg-citazione figcaption strong { display: block; }
+
+/* ---------- 10. Chiusura: contatto e progetto successivo ---------- */
+.pg-cta {
+  background: var(--pg-bordeaux); color: var(--base);
+  border-radius: var(--pg-raggio); padding: clamp(2rem, 6vw, 4rem); text-align: center;
+}
+.pg-cta h2 { margin: 0 0 1.8rem; font-size: clamp(1.6rem, 3.5vw, 2.6rem); }
+.pg-cta p { margin: -1rem auto 1.8rem; max-width: 46ch; opacity: .9; }
+.pg-bottone {
+  display: inline-block; padding: .9rem 1.6rem; border-radius: 99px;
+  background: var(--pg-crema); color: var(--pg-bordeaux); font-weight: 600; text-decoration: none;
+  transition: background var(--transition);
+}
+.pg-bottone:hover { background: var(--base-scuro); color: var(--pg-bordeaux); }
+
+.pg-nav { display: flex; justify-content: space-between; gap: 1rem; padding-block: 2rem var(--pg-sezione); }
+.pg-nav a { color: var(--pg-inchiostro); text-decoration: none; }
+.pg-nav small { display: block; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+.pg-nav strong { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; color: var(--pg-bordeaux); }
+.pg-nav .succ { text-align: right; margin-left: auto; }
+
+/* ---------- 11. Comparsa allo scroll ---------- */
+.pg-reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.pg-reveal.is-visible { opacity: 1; transform: none; }
+
+/* Chi ha chiesto meno movimento vede tutto fermo */
+@media (prefers-reduced-motion: reduce) {
+  .pg-reveal { opacity: 1; transform: none; transition: none; }
+}

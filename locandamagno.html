@@ -27,6 +27,8 @@
   <link href="css/bootstrap.min.css" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css?v=17" />
+  <!-- stile comune alle pagine progetto (casi studio) -->
+  <link rel="stylesheet" href="css/progetto.css?v=1" />
 
   <script src="js/lenis.min.js"></script>
 <script>
@@ -93,81 +95,168 @@
   </header>
 
 
-  <main>
+  <main class="pg">
 
-    <!-- titolo principale per motori di ricerca e lettori di schermo: la pagina mostra solo le tavole -->
-    <h1 class="visually-hidden">Locanda Magno: brand identity per un ristorante</h1>
+    <!-- ===== BLOCCO: APERTURA + SCHEDA =====
+         <section> e non <header>: in style.css "header" è la navbar -->
+    <section class="pg-hero pg-wrap">
+      <p class="pg-eyebrow">Caso reale · Restyling</p>
+      <h1>Locanda Magno</h1>
+      <p class="pg-intro">Da trattoria rustica a locale premium</p>
 
- <section class="progetto-galleria">
-      <div class="container-fluid progetto-serie">
+      <dl class="pg-scheda">
+        <div><dt>Settore</dt><dd>locanda e ristorante</dd></div>
+        <div><dt>Progetto</dt><dd>Brand identity per un ristorante</dd></div>
+      </dl>
 
-        <div class="progetto-immagine">
-          <img src="img/locandamagno/1.jpg" alt="Locanda Magno: il logo su una foto del pane appena sfornato" width="1920" height="1080" />
+      <figure class="pg-cover pg-reveal">
+        <img src="img/locandamagno/1.jpg" alt="Locanda Magno: il logo su una foto del pane appena sfornato" width="1920" height="1080" />
+      </figure>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: IL LOGO DI PARTENZA =====
+         Testi trascritti dalle tavole 2.jpg (brief) e 3.jpg (analisi del vecchio logo).
+         Niente numerini sul logo e niente riquadro "Cosa abbiamo tenuto": non c'è un testo che corrisponde -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-testo pg-reveal">
+        <div>
+          <span class="pg-num">01</span>
+          <h2>Il logo di partenza</h2>
         </div>
-
-        <div class="progetto-immagine">
-          <img src="img/locandamagno/2.jpg" alt="Locanda Magno: il brief, «Da trattoria rustica a locale premium»" width="1920" height="1080" />
+        <div>
+          <p>In occasione della riapertura, la Locanda Magno di Aulla, in Lunigiana, ha sentito il bisogno di evolvere la propria immagine.</p>
+          <p><strong>L’obiettivo</strong> era preciso: distanziarsi dal concetto di “trattoria rustica” per posizionarsi come un locale premium, sofisticato, di alto livello.</p>
+          <p><strong>La sfida</strong> arrivava con due punti fermi da rispettare: conservare la mascotte storica, elemento iconico e riconoscibile del brand, e adottare una palette nero e oro.</p>
         </div>
+      </div>
 
-        <div class="progetto-immagine">
-          <img src="img/locandamagno/3.jpg" alt="Locanda Magno: analisi del vecchio logo" width="1920" height="1080" />
+      <figure class="pg-partenza-logo pg-reveal">
+        <div class="pg-logo-box">
+          <img src="img/locandamagno/logo-vecchio.jpg" alt="Il logo precedente di Locanda Magno" width="640" height="280" loading="lazy" />
         </div>
+        <figcaption>Prima</figcaption>
+      </figure>
 
-        <div class="progetto-immagine">
-          <img src="img/locandamagno/4.jpg" alt="Locanda Magno: il nuovo logo con la mascotte storica" width="1920" height="1080" loading="lazy" />
-        </div>
+      <ol class="pg-criticita">
+        <li class="pg-reveal">
+          <h3>Un aspetto troppo informale</h3>
+          <p>Lo stile del testo, scritto “a mano”, trasmetteva un’idea di locale casalingo. Per un ristorante che punta all’eccellenza, cercavamo un carattere più curato e professionale.</p>
+        </li>
+        <li class="pg-reveal">
+          <h3>Difficoltà di lettura</h3>
+          <p>La mascotte e il nome erano troppo vicini tra loro e si “schiacciavano” a vicenda. Questo rendeva il logo difficile da leggere, specialmente quando veniva stampato in piccolo o visualizzato sugli smartphone.</p>
+        </li>
+        <li class="pg-reveal">
+          <h3>Un tratto un po’ troppo “rustico”</h3>
+          <p>Il disegno originale era molto irregolare. Per trasmettere l’idea di un locale raffinato, avevamo bisogno di linee più pulite e studiate, che comunicassero maggiore precisione.</p>
+        </li>
+        <li class="pg-reveal">
+          <h3>Mancanza di ordine</h3>
+          <p>Tipografia e pittogramma erano tutti sullo stesso piano. Il logo mancava di una struttura solida che lo rendesse flessibile ai vari formati</p>
+        </li>
+      </ol>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-        <div class="progetto-immagine">
-          <img src="img/locandamagno/5.jpg" alt="Locanda Magno: il logo oro su nero e i colori del brand" width="1920" height="1080" loading="lazy" />
-        </div>
 
-        <div class="progetto-immagine">
+    <!-- ===== BLOCCO: PRIMA / DOPO =====
+         DA ESPORTARE: le due immagini, stesse misure (1600 x 1000 px).
+         "dopo" va per prima nel codice, "prima" sopra -->
+    <section class="pg-section pg-wrap pg-reveal">
+      <div class="pg-ba" data-prima-dopo>
+        <img class="pg-ba-dopo"  src="img/locandamagno/prima-dopo-nuovo.jpg"   alt="Il nuovo logo della Locanda Magno" width="1600" height="1000" loading="lazy" />
+        <img class="pg-ba-prima" src="img/locandamagno/prima-dopo-vecchio.jpg" alt="Il logo precedente della Locanda Magno" width="1600" height="1000" loading="lazy" />
+        <input type="range" min="0" max="100" value="50" aria-label="Trascina per confrontare prima e dopo">
+        <span class="pg-ba-linea" aria-hidden="true"></span>
+        <span class="pg-ba-etichetta sx">Prima</span>
+        <span class="pg-ba-etichetta dx">Dopo</span>
+      </div>
+      <p class="pg-didascalia">Trascina per confrontare.</p>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: TESTO SUL NUOVO LOGO =====
+         Testo trascritto dalla tavola 4.jpg -->
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">02 · Il nuovo logo</span>
+        <h2>Un abito sartoriale per un’icona</h2>
+      </div>
+      <div>
+        <p>Il restyling ha cercato un equilibrio tra eleganza e rispetto dell’identità esistente, evitando i cliché del lusso generico. La mascotte è stata isolata e impreziosita da una corona d’alloro dorata, diventando l’emblema del locale. Il nome usa un serif morbido che richiama il tratto umano della figura originale, mentre il payoff in sans-serif deciso aggiunge ordine e contemporaneità. Ne nasce un’identità che valorizza il passato con un taglio sartoriale, pensata per un pubblico più esigente.</p>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: IMMAGINI DEL LOGO (2 colonne) =====
+         Ritagli provvisori dei due riquadri di destra della tavola 4.jpg:
+         si possono sostituire con export migliori, stesso nome -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-galleria" data-colonne="2">
+        <figure class="pg-figura pg-reveal">
+          <img src="img/locandamagno/logo-nuovo.jpg" alt="Il nuovo logo della Locanda Magno con la mascotte" width="960" height="540" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/locandamagno/logo-area-di-rispetto.jpg" alt="Costruzione e area di rispetto del logo" width="960" height="540" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: COLORI =====
+         Nomi e codici HEX trascritti dalla tavola 5.jpg -->
+    <section class="pg-section pg-wrap pg-reveal">
+      <div class="pg-colori">
+        <div class="pg-colore"><span style="--c:#090400"></span><p><strong>Black</strong>HEX #090400</p></div>
+        <div class="pg-colore"><span style="--c:#c38a36"></span><p><strong>Gold</strong>HEX #c38a36</p></div>
+        <div class="pg-colore"><span style="--c:#ffffff"></span><p><strong>White</strong>HEX #ffffff</p></div>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: MOCKUP (immagini statiche una sotto l'altra) ===== -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-galleria" data-colonne="1">
+        <figure class="pg-figura pg-reveal">
           <img src="img/locandamagno/6.jpg" alt="Locanda Magno: biglietto da visita nero con il logo in oro" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
+        </figure>
+        <figure class="pg-figura pg-reveal">
           <img src="img/locandamagno/7.jpg" alt="Locanda Magno: il menù del ristorante" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
+        </figure>
+        <figure class="pg-figura pg-reveal">
           <img src="img/locandamagno/8.jpg" alt="Locanda Magno: bottiglia di vino e cappellino con il logo" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <!-- DA RIMETTERE: qui c'era il mockup img/locandamagno/9.jpg, non ancora pronto.
+        </figure>
+        <!-- DA RIMETTERE: il mockup img/locandamagno/9.jpg, non ancora pronto.
              Quando c'è il file, rimetti questo blocco:
-        <div class="progetto-immagine">
+        <figure class="pg-figura pg-reveal">
           <img src="img/locandamagno/9.jpg" alt="Locanda Magno: l'identità applicata in un mockup" width="1920" height="1080" loading="lazy" />
-        </div>
+        </figure>
         -->
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
 
-    
-
+    <!-- ===== BLOCCO: CONTATTO + PROGETTO PRECEDENTE / SUCCESSIVO =====
+         Ordine dei progetti come nello slider della home -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-cta pg-reveal">
+        <h2>Ti piacerebbe un lavoro così per la tua attività?</h2>
+        <a class="pg-bottone" href="index.html#form">Facciamo una chiacchierata</a>
       </div>
     </section>
 
-    
-
-     <!-- navigazione tra progetti -->
-  <nav class="progetto-nav">
-    <div class="container-fluid">
-      <div class="progetto-nav-content">
-
-        <a href="progetti.html" class="progetto-nav-link nav-prev">
-          <span class="nav-freccia">←</span>
-          <span>Torna al portfolio</span>
-        </a>
-
-        <a href="premio-lunezia.html" class="progetto-nav-link nav-next">
-          <span>Premio Lunezia</span>
-          <span class="nav-freccia">→</span>
-        </a>
-
-      </div>
-    </div>
-  </nav>
-
-
+    <nav class="pg-wrap pg-nav" aria-label="Altri progetti">
+      <a href="podere-i-cerri.html"><small>← Precedente</small><strong>Podere i Cerri</strong></a>
+      <a class="succ" href="premio-lunezia.html"><small>Successivo →</small><strong>Premio Lunezia</strong></a>
+    </nav>
+    <!-- ===== FINE BLOCCO ===== -->
 
   </main>
 
@@ -242,5 +331,7 @@
 
 
   <script src="js/menu.js?v=3"></script>
+  <!-- pagine progetto: slider prima/dopo e comparsa dei blocchi allo scorrimento -->
+  <script src="js/progetto.js?v=1" defer></script>
 </body>
 </html>
