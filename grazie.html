@@ -16,7 +16,7 @@
 
   <link href="css/bootstrap.min.css" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=15" />
+  <link rel="stylesheet" href="css/style.css?v=16" />
 
   <script src="js/lenis.min.js"></script>
   <script>
@@ -38,7 +38,11 @@
 
         <div class="logo">
           <a href="index.html">
-            <img src="img/logo-footer.png?v=2" alt="Laura Pasquali Graphic Designer" class="logo-mobile" width="1522" height="450" />
+            <!-- sotto i 1200px il monogramma crema, da 1200px il logo completo: il browser scarica solo quello che serve -->
+            <picture>
+              <source media="(min-width: 1200px)" srcset="img/logo-footer.png?v=2" width="1522" height="450">
+              <img src="img/monogramma-crema.svg" alt="Laura Pasquali, graphic designer" class="logo-mobile" width="1000" height="1000" />
+            </picture>
           </a>
         </div>
 

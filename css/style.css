@@ -188,10 +188,16 @@ header {
   outline-offset: 2px;
 }
 
-/* lo stesso logo crema del footer (logo-footer.png, con il payoff). Su mobile 44px.
-   Il file ha circa il 18% di spazio vuoto sopra e sotto il disegno */
+/* <picture>: sotto i 1200px mostra il monogramma crema (monogramma-crema.svg),
+   da 1200px il logo completo del footer (logo-footer.png). display: flex toglie
+   lo spazio che il browser lascia sotto le immagini in riga */
+.logo picture {
+  display: flex;
+}
+
+/* monogramma alto 40px, centrato in verticale nella riga di 64px */
 .logo-mobile {
-  height: 44px;
+  height: 40px;
 }
 
 /* il contenitore di menu e bottone non fa da scatola: menu e bottone
@@ -2489,7 +2495,7 @@ header {
     flex-wrap: nowrap;
   }
 
-  /* logo alto 80px, come nel footer su desktop. Il file ha già circa 14px di vuoto sopra e sotto il disegno:
+  /* logo alto 80px, come nel footer su desktop. Qui il <picture> mostra logo-footer.png al posto del monogramma. Il file ha già circa 14px di vuoto sopra e sotto il disegno:
      8px + 14px fanno circa 22px sopra la scritta, 2px + 14px circa 16px tra il payoff e la linea.
      La linea crema sotto il logo, da un bordo all'altro, c'è solo su desktop */
   .logo {
