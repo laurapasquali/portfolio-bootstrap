@@ -27,6 +27,8 @@
   <link href="css/bootstrap.min.css" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css?v=17" />
+  <!-- stile comune alle pagine progetto (casi studio) -->
+  <link rel="stylesheet" href="css/progetto.css?v=1" />
 
   <script src="js/lenis.min.js"></script>
 <script>
@@ -93,75 +95,177 @@
   </header>
 
 
-  <main>
+  <main class="pg">
 
-    <!-- titolo principale per motori di ricerca e lettori di schermo: la pagina mostra solo le tavole -->
-    <h1 class="visually-hidden">Shampoo &amp; Coccole: identità per un salone di toelettatura</h1>
+    <!-- ===== BLOCCO: APERTURA + SCHEDA =====
+         <section> e non <header>: in style.css "header" è la navbar -->
+    <section class="pg-hero pg-wrap">
+      <p class="pg-eyebrow">Case study · Restyling</p>
+      <h1>Shampoo &amp; Coccole</h1>
+      <p class="pg-intro">Un’identità da aggiornare</p>
 
-   <section class="progetto-galleria">
-      <div class="container-fluid progetto-serie">
+      <dl class="pg-scheda">
+        <div><dt>Settore</dt><dd>toelettatura per animali</dd></div>
+        <div><dt>Progetto</dt><dd>Identità per un salone di toelettatura</dd></div>
+      </dl>
 
-        <div class="progetto-immagine">
-          <img src="img/shampoococcole/1.jpg" alt="Shampoo &amp; Coccole: il logo su un cane avvolto in un asciugamano" width="1920" height="1080" />
+      <figure class="pg-cover pg-reveal">
+        <img src="img/shampoococcole/1.jpg" alt="Shampoo &amp; Coccole: il logo su un cane avvolto in un asciugamano" width="1920" height="1080" />
+      </figure>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: IL LOGO DI PARTENZA =====
+         Testi trascritti dalle tavole 2.jpg (brief) e 3.jpg (analisi del vecchio logo).
+         Niente riquadro "Cosa abbiamo tenuto": nei testi non c'è un elemento mantenuto.
+         DA ESPORTARE: logo-vecchio.png (1000 x 1000 px, fondo bianco) -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-testo pg-reveal">
+        <div>
+          <span class="pg-num">01</span>
+          <h2>Il logo di partenza</h2>
         </div>
-
-        <div class="progetto-immagine">
-          <img src="img/shampoococcole/2.jpg" alt="Shampoo &amp; Coccole: il brief, «Un'identità da aggiornare»" width="1920" height="1080" />
+        <div>
+          <p><strong>Shampoo &amp; Coccole</strong> è una toelettatura indipendente che Roberta ha costruito in oltre sei anni, con una reputazione solida e una filosofia chiara: <strong><em>la cura dell’animale viene prima di tutto.</em></strong></p>
+          <p>Dalla toelettatura classica alla pensione, dal pet shop fino al dog wedding, l’attività era cresciuta e maturata. Il logo storico invece no: funzionale ma legato a un’altra stagione del design, silhouette di cane e gatto, forbici e pettine.</p>
+          <p>Con la crescita sui social, serviva un’identità visiva all’altezza di un brand ormai adulto, capace di raccontare tutto quello che Shampoo &amp; Coccole era diventato.</p>
+          <p>Il logo originale comunicava in modo immediato il servizio, e l’idea del cane e del gatto ricavati l’uno dall’altro era un buon punto di partenza. L’insieme però risultava affollato e poco riconoscibile. Ecco cosa non funzionava:</p>
         </div>
+      </div>
 
-        <div class="progetto-immagine">
-          <img src="img/shampoococcole/3.jpg" alt="Shampoo &amp; Coccole: analisi del vecchio logo" width="1920" height="1080" />
+      <figure class="pg-partenza-logo pg-reveal">
+        <div class="pg-logo-box">
+          <img src="img/shampoococcole/logo-vecchio.png" alt="Il logo precedente di Shampoo &amp; Coccole" width="1000" height="1000" loading="lazy" />
         </div>
+        <figcaption>Prima</figcaption>
+      </figure>
 
-        <div class="progetto-immagine">
-          <img src="img/shampoococcole/4.jpg" alt="Shampoo &amp; Coccole: il nuovo logo e la sua costruzione" width="1920" height="1080" loading="lazy" />
+      <ol class="pg-criticita">
+        <li class="pg-reveal">
+          <h3>Troppi elementi, nessun protagonista</h3>
+          <p>Cuore, pettine, forbici, cane, gatto e nome competevano tutti per l’attenzione. Senza una gerarchia chiara, l’occhio non sapeva dove fermarsi e il marchio finiva per somigliare a molti altri del settore.</p>
+        </li>
+        <li class="pg-reveal">
+          <h3>Stili diversi tra loro</h3>
+          <p>Il cuore aveva una texture pittorica, forbici e pettine un disegno dettagliato in nero, cane e gatto una silhouette piatta. Tre linguaggi visivi diversi nello stesso logo gli toglievano coerenza.</p>
+        </li>
+        <li class="pg-reveal">
+          <h3>Un nome poco leggibile</h3>
+          <p>Il corsivo decorativo, unito alla “&amp;” rossa sovradimensionata che si intrecciava con “coccole”, rendeva il nome difficile da leggere al primo sguardo. La “&amp;”, inoltre, attirava più attenzione del nome stesso.</p>
+        </li>
+        <li class="pg-reveal">
+          <h3>Poca versatilità</h3>
+          <p>I dettagli sottili e la texture del cuore si perdevano nei formati piccoli e non reggevano in un solo colore. Gli elementi che uscivano dal cerchio rendevano difficile adattare il logo a contesti diversi, dall’immagine profilo sui social all’insegna.</p>
+        </li>
+      </ol>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: PRIMA / DOPO =====
+         DA ESPORTARE: le due immagini, stesse misure (1600 x 1000 px).
+         "dopo" va per prima nel codice, "prima" sopra -->
+    <section class="pg-section pg-wrap pg-reveal">
+      <div class="pg-ba" data-prima-dopo>
+        <img class="pg-ba-dopo"  src="img/shampoococcole/prima-dopo-nuovo.jpg"   alt="Il nuovo logo di Shampoo &amp; Coccole" width="1600" height="1000" loading="lazy" />
+        <img class="pg-ba-prima" src="img/shampoococcole/prima-dopo-vecchio.jpg" alt="Il logo precedente di Shampoo &amp; Coccole" width="1600" height="1000" loading="lazy" />
+        <input type="range" min="0" max="100" value="50" aria-label="Trascina per confrontare prima e dopo">
+        <span class="pg-ba-linea" aria-hidden="true"></span>
+        <span class="pg-ba-etichetta sx">Prima</span>
+        <span class="pg-ba-etichetta dx">Dopo</span>
+      </div>
+      <p class="pg-didascalia">Trascina per confrontare.</p>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: TESTO SUL NUOVO LOGO =====
+         Testo trascritto dalla tavola 4.jpg -->
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">02 · Il nuovo logo</span>
+        <h2>Competenza e calore nella stessa immagine</h2>
+      </div>
+      <div>
+        <p>È stato il nome stesso a guidarmi: shampoo è competenza tecnica, coccole è calore umano, e il sistema visivo doveva tenere insieme entrambi. Per la tipografia ho scelto un carattere morbido e arrotondato, che richiama fisicamente la dolcezza delle coccole senza perdere leggibilità nemmeno nei formati piccoli.</p>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: IMMAGINI DEL LOGO (2 colonne) =====
+         DA ESPORTARE: le due immagini, 1600 x 900 px ciascuna -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-galleria" data-colonne="2">
+        <figure class="pg-figura pg-reveal">
+          <img src="img/shampoococcole/logo-nuovo.png" alt="Il nuovo logo di Shampoo &amp; Coccole con il payoff Toelettatura e pet shop" width="1600" height="900" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/shampoococcole/logo-area-di-rispetto.png" alt="Costruzione e area di rispetto del logo" width="1600" height="900" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: COLORI =====
+         Testo, nomi e codici HEX trascritti dalla tavola 5.jpg -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-testo pg-reveal">
+        <div>
+          <span class="pg-num">03</span>
+          <h2>Il colore</h2>
         </div>
-
-        <div class="progetto-immagine">
-          <img src="img/shampoococcole/5.jpg" alt="Shampoo &amp; Coccole: i colori del brand" width="1920" height="1080" loading="lazy" />
+        <div>
+          <p>La palette lavora in coppia: il blu e il celeste portano solidità, professionalità e un rimando all’acqua; il rosa e il rosa cipria introducono morbidezza e calore, il lato “coccole” del brand.</p>
+          <p>Affiancare il blu al rosa è stata una scelta precisa: rompe con la convenzione tutta azzurra delle toelettature e costruisce un’identità più equilibrata, riconoscibile e finalmente all’altezza del lavoro di Roberta.</p>
         </div>
+      </div>
+      <div class="pg-colori pg-reveal">
+        <div class="pg-colore"><span style="--c:#4565ab"></span><p><strong>Blue Yonder</strong>HEX #4565ab</p></div>
+        <div class="pg-colore"><span style="--c:#d3ddf2"></span><p><strong>Celeste</strong>HEX #d3ddf2</p></div>
+        <div class="pg-colore"><span style="--c:#ea9cc4"></span><p><strong>Rosa Pastello</strong>HEX #ea9cc4</p></div>
+        <div class="pg-colore"><span style="--c:#fce4e0"></span><p><strong>Rosa Cipria</strong>HEX #fce4e0</p></div>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-        <div class="progetto-immagine">
+
+    <!-- ===== BLOCCO: MOCKUP (immagini statiche una sotto l'altra) ===== -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-galleria" data-colonne="1">
+        <figure class="pg-figura pg-reveal">
           <img src="img/shampoococcole/6.jpg" alt="Shampoo &amp; Coccole: logo, timbro rotondo e pattern con ossi e zampe" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
+        </figure>
+        <figure class="pg-figura pg-reveal">
           <img src="img/shampoococcole/7.jpg" alt="Shampoo &amp; Coccole: foto, pattern e illustrazioni del brand" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
+        </figure>
+        <figure class="pg-figura pg-reveal">
           <img src="img/shampoococcole/8.jpg" alt="Shampoo &amp; Coccole: biglietti da visita con il pattern" width="1920" height="1080" loading="lazy" />
-        </div>
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/shampoococcole/9.jpg" alt="Shampoo &amp; Coccole: un cane con la felpa del negozio" width="1920" height="1080" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-        <div class="progetto-immagine">
-          <img src="img/shampoococcole/9.jpg" alt="Shampoo &amp; Coccole: un cane con la felpa del negozio" width="2500" height="2500" loading="lazy" />
-        </div>
 
-    
-
+    <!-- ===== BLOCCO: CONTATTO + PROGETTO PRECEDENTE / SUCCESSIVO =====
+         Ordine dei progetti come nello slider della home -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-cta pg-reveal">
+        <h2>Ti piacerebbe un lavoro così per la tua attività?</h2>
+        <a class="pg-bottone" href="index.html#form">Facciamo una chiacchierata</a>
       </div>
     </section>
 
-     <!-- navigazione tra progetti -->
-  <nav class="progetto-nav">
-    <div class="container-fluid">
-      <div class="progetto-nav-content">
-
-        <a href="progetti.html" class="progetto-nav-link nav-prev">
-          <span class="nav-freccia">←</span>
-          <span>Torna al portfolio</span>
-        </a>
-
-        <a href="oodal-festival.html" class="progetto-nav-link nav-next">
-          <span>Oodal Festival</span>
-          <span class="nav-freccia">→</span>
-        </a>
-
-      </div>
-    </div>
-  </nav>
-
-
+    <nav class="pg-wrap pg-nav" aria-label="Altri progetti">
+      <a href="premio-lunezia.html"><small>← Precedente</small><strong>Premio Lunezia</strong></a>
+      <a class="succ" href="golosandia.html"><small>Successivo →</small><strong>Golosandia</strong></a>
+    </nav>
+    <!-- ===== FINE BLOCCO ===== -->
 
   </main>
 
@@ -236,5 +340,7 @@
 
 
   <script src="js/menu.js?v=3"></script>
+  <!-- pagine progetto: slider prima/dopo e comparsa dei blocchi allo scorrimento -->
+  <script src="js/progetto.js?v=1" defer></script>
 </body>
 </html>

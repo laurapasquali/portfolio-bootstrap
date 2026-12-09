@@ -27,6 +27,8 @@
   <link href="css/bootstrap.min.css" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css?v=17" />
+  <!-- stile comune alle pagine progetto (casi studio) -->
+  <link rel="stylesheet" href="css/progetto.css?v=1" />
 
   <script src="js/lenis.min.js"></script>
 <script>
@@ -93,82 +95,160 @@
   </header>
 
 
-  <main>
+  <main class="pg">
 
-    <!-- titolo principale per motori di ricerca e lettori di schermo: la pagina mostra solo le tavole -->
-    <h1 class="visually-hidden">Golosandia: restyling del logo</h1>
+    <!-- ===== BLOCCO: APERTURA + SCHEDA =====
+         <section> e non <header>: in style.css "header" è la navbar -->
+    <section class="pg-hero pg-wrap">
+      <p class="pg-eyebrow">Caso reale · Restyling</p>
+      <h1>Golosandia</h1>
+      <p class="pg-intro">Una merenda golosa da rinnovare</p>
 
-   <section class="progetto-galleria">
-      <div class="container-fluid progetto-serie">
+      <dl class="pg-scheda">
+        <div><dt>Settore</dt><dd>creperia e yogurteria</dd></div>
+        <div><dt>Progetto</dt><dd>Restyling Logo Design</dd></div>
+      </dl>
 
-        <div class="progetto-immagine">
-          <img src="img/golosandia/1.jpg" alt="Golosandia: l'insegna a bandiera con la nuova mascotte" width="1920" height="1080" />
+      <figure class="pg-cover pg-reveal">
+        <img src="img/golosandia/1.jpg" alt="Golosandia: l'insegna a bandiera con la nuova mascotte" width="1920" height="1080" />
+      </figure>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: IL LOGO DI PARTENZA =====
+         Testi trascritti dalle tavole 2.jpg (brief) e 3.jpg (analisi del vecchio logo).
+         DA ESPORTARE: logo-vecchio.png (1000 x 500 px, fondo bianco) -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-testo pg-reveal">
+        <div>
+          <span class="pg-num">01</span>
+          <h2>Il logo di partenza</h2>
         </div>
-
-        <div class="progetto-immagine">
-          <img src="img/golosandia/2.jpg" alt="Golosandia: il brief, «Una merenda golosa da rinnovare»" width="1920" height="1080" />
+        <div>
+          <p><strong>Golosandia</strong> è una piccola attività che invita giovani e bambini a concedersi una merenda golosa, tra frozen yogurt,crepes, waffles e frullati.</p>
+          <p>Con il rinnovo del locale è arrivata la voglia di rinnovare anche l’immagine: la richiesta era dare al brand un aspetto più moderno, aggiornando grafiche e logo.</p>
+          <p>Due elementi però dovevano restare, perché ormai riconoscibili: il nome e la mascotte. Il cambiamento più deciso riguardava i colori, con l’abbandono del rosso e dell’arancione in favore dell’azzurro come nuova tinta principale.</p>
         </div>
+      </div>
 
-        <div class="progetto-immagine">
-          <img src="img/golosandia/3.jpg" alt="Golosandia: analisi del vecchio logo e del vecchio menù" width="1920" height="1080" />
+      <figure class="pg-partenza-logo pg-reveal">
+        <div class="pg-logo-box">
+          <img src="img/golosandia/logo-vecchio.png" alt="Il logo precedente di Golosandia" width="1000" height="500" loading="lazy" />
         </div>
+        <figcaption>Prima</figcaption>
+      </figure>
 
-        <div class="progetto-immagine">
-          <img src="img/golosandia/4.jpg" alt="Golosandia: il nuovo logo, più moderno ma sempre goloso" width="1920" height="1080" loading="lazy" />
-        </div>
+      <ol class="pg-criticita">
+        <li class="pg-reveal">
+          <h3>Una mascotte che rubava la scena</h3>
+          <p>Il giullare, grande e molto colorato, occupava quasi tutto lo spazio e lasciava il nome in secondo piano, tanto che il marchio dipendeva interamente da lui. Volevo invece un logotipo capace di parlare anche da solo, con la mascotte come elemento di supporto e non più come protagonista.</p>
+        </li>
+        <li class="pg-reveal">
+          <h3>Colori senza un filo conduttore</h3>
+          <p>Rosa, rosso e verde nel logo, bordeaux e marrone nel menu, giallo e marrone sul cavalletto, arancione alle pareti. Ogni supporto parlava una lingua diversa e il locale non aveva un’immagine riconoscibile.</p>
+        </li>
+      </ol>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-        <div class="progetto-immagine">
-          <img src="img/golosandia/5.jpg" alt="Golosandia: versioni del logo e colori del brand" width="1920" height="1080" loading="lazy" />
-        </div>
 
-        <div class="progetto-immagine">
+    <!-- ===== BLOCCO: PRIMA / DOPO =====
+         DA ESPORTARE: le due immagini, stesse misure (1600 x 1000 px).
+         "dopo" va per prima nel codice, "prima" sopra -->
+    <section class="pg-section pg-wrap pg-reveal">
+      <div class="pg-ba" data-prima-dopo>
+        <img class="pg-ba-dopo"  src="img/golosandia/prima-dopo-nuovo.jpg"   alt="Il nuovo logo di Golosandia" width="1600" height="1000" loading="lazy" />
+        <img class="pg-ba-prima" src="img/golosandia/prima-dopo-vecchio.jpg" alt="Il logo precedente di Golosandia" width="1600" height="1000" loading="lazy" />
+        <input type="range" min="0" max="100" value="50" aria-label="Trascina per confrontare prima e dopo">
+        <span class="pg-ba-linea" aria-hidden="true"></span>
+        <span class="pg-ba-etichetta sx">Prima</span>
+        <span class="pg-ba-etichetta dx">Dopo</span>
+      </div>
+      <p class="pg-didascalia">Trascina per confrontare.</p>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: TESTO SUL NUOVO LOGO =====
+         Testo trascritto dalla tavola 4.jpg -->
+    <section class="pg-section pg-wrap pg-testo pg-reveal">
+      <div>
+        <span class="pg-num">02 · Il nuovo logo</span>
+        <h2>Più moderno ma sempre goloso</h2>
+      </div>
+      <div>
+        <p>Come da richiesta, ho mantenuto il nome e la mascotte, cuore riconoscibile del brand. Vettorializzando la mascotte ho potuto cambiarne i colori, accompagnando il passaggio al nuovo azzurro protagonista. Per il logotipo sono partita da un font moderno e giocoso, in linea con lo spirito dell’attività, e l’ho rielaborato nel suo insieme per renderlo più leggibile e dargli più personalità: tra gli interventi più evidenti, il gambo della G, ridisegnato per aggiungere movimento. Ho aggiunto anche un payoff, in questo caso più che necessario per far capire subito al pubblico di che tipo di attività si tratta. Il risultato è un’identità fresca e contemporanea, che non perde la sua anima golosa.</p>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: IMMAGINI DEL LOGO (2 colonne) =====
+         DA ESPORTARE: le due immagini, 1600 x 900 px ciascuna -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-galleria" data-colonne="2">
+        <figure class="pg-figura pg-reveal">
+          <img src="img/golosandia/logo-nuovo.png" alt="Il nuovo logo di Golosandia con la mascotte e il payoff" width="1600" height="900" loading="lazy" />
+        </figure>
+        <figure class="pg-figura pg-reveal">
+          <img src="img/golosandia/logotipo-rielaborato.png" alt="Il logotipo originario, il font scelto e il logotipo rielaborato" width="1600" height="900" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: COLORI =====
+         Nomi e codici HEX trascritti dalla tavola 5.jpg -->
+    <section class="pg-section pg-wrap pg-reveal">
+      <div class="pg-colori">
+        <div class="pg-colore"><span style="--c:#169fdb"></span><p><strong>Ciano</strong>HEX #169fdb</p></div>
+        <div class="pg-colore"><span style="--c:#ff0091"></span><p><strong>Magenta</strong>HEX #ff0091</p></div>
+        <div class="pg-colore"><span style="--c:#ffffff"></span><p><strong>White</strong>HEX #ffffff</p></div>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
+
+
+    <!-- ===== BLOCCO: MOCKUP (immagini statiche una sotto l'altra) ===== -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-galleria" data-colonne="1">
+        <figure class="pg-figura pg-reveal">
           <img src="img/golosandia/6.jpg" alt="Golosandia: foto dei prodotti, pattern e mascotte" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
+        </figure>
+        <figure class="pg-figura pg-reveal">
           <img src="img/golosandia/7.jpg" alt="Golosandia: il menù di crêpes, waffle e bevande" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
+        </figure>
+        <figure class="pg-figura pg-reveal">
           <img src="img/golosandia/8.jpg" alt="Golosandia: porta-bicchieri da asporto con logo e mascotte" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
+        </figure>
+        <figure class="pg-figura pg-reveal">
           <img src="img/golosandia/9.jpg" alt="Golosandia: tessere fedeltà con il pattern del brand" width="1920" height="1080" loading="lazy" />
-        </div>
-
-        <div class="progetto-immagine">
+        </figure>
+        <figure class="pg-figura pg-reveal">
           <img src="img/golosandia/10.jpg" alt="Golosandia: bicchiere di gelato e sacchetto da asporto con il logo" width="1920" height="1080" loading="lazy" />
-        </div>
+        </figure>
+      </div>
+    </section>
+    <!-- ===== FINE BLOCCO ===== -->
 
-    
 
+    <!-- ===== BLOCCO: CONTATTO + PROGETTO PRECEDENTE / SUCCESSIVO =====
+         Ordine dei progetti come nello slider della home: Golosandia è l'ultimo,
+         quindi il successivo torna al primo (come lo slider, che gira in tondo) -->
+    <section class="pg-section pg-wrap">
+      <div class="pg-cta pg-reveal">
+        <h2>Ti piacerebbe un lavoro così per la tua attività?</h2>
+        <a class="pg-bottone" href="index.html#form">Facciamo una chiacchierata</a>
       </div>
     </section>
 
-
-    
-
-     <!-- navigazione tra progetti -->
-  <nav class="progetto-nav">
-    <div class="container-fluid">
-      <div class="progetto-nav-content">
-
-        <a href="progetti.html" class="progetto-nav-link nav-prev">
-          <span class="nav-freccia">←</span>
-          <span>Torna al portfolio</span>
-        </a>
-
-        <a href="shampoococcole.html" class="progetto-nav-link nav-next">
-          <span>Shampoo & Coccole</span>
-          <span class="nav-freccia">→</span>
-        </a>
-
-      </div>
-    </div>
-  </nav>
-
-
+    <nav class="pg-wrap pg-nav" aria-label="Altri progetti">
+      <a href="shampoococcole.html"><small>← Precedente</small><strong>Shampoo &amp; Coccole</strong></a>
+      <a class="succ" href="oodal-festival.html"><small>Successivo →</small><strong>Oodal Festival</strong></a>
+    </nav>
+    <!-- ===== FINE BLOCCO ===== -->
 
   </main>
 
@@ -243,5 +323,7 @@
 
 
   <script src="js/menu.js?v=3"></script>
+  <!-- pagine progetto: slider prima/dopo e comparsa dei blocchi allo scorrimento -->
+  <script src="js/progetto.js?v=1" defer></script>
 </body>
 </html>
