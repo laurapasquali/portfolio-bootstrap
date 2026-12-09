@@ -102,7 +102,7 @@
   --h3-size:  1rem;     /* 16px */
   --p-size:   0.75rem;  /* 12px */
  
-  --nav-height: 120px;   /* navbar mobile: riquadro di 108px + 12px di margine sopra (desktop: 165px) */
+  --nav-height: 76px;   /* navbar mobile: 12px di margine sopra + riga di 64px (desktop: 165px) */
   --transition: 0.3s ease;
 }
  
@@ -124,11 +124,12 @@ img {
 }
  
  
-/* i link interni (#form, #come-lavoro…) si fermano sotto la navbar fissa:
-   ogni sezione con un id lascia sopra di sé lo spazio della navbar */
+/* i link interni (#form, #come-lavoro…): su mobile e tablet la navbar non segue lo scorrimento,
+   quindi basta un piccolo respiro sopra la sezione. Su desktop, dove la navbar è fissa,
+   lo spazio diventa quello della navbar (nel media query 1200px) */
 
 section[id] {
-  scroll-margin-top: var(--nav-height);
+  scroll-margin-top: 1rem;
 }
  
  
@@ -139,13 +140,14 @@ section[id] {
  
 /* header */
 
-/* mobile e tablet: un riquadro bordeaux staccato dai bordi (12px), fisso in alto mentre si scorre.
-   Tutto centrato in colonna: logo, linea crema, bottone del menu; il menu aperto compare sotto,
+/* mobile e tablet: un riquadro bordeaux staccato dai bordi (12px), in cima alla pagina.
+   position: absolute: non segue lo scorrimento, scorre via con il contenuto (su desktop è fissa).
+   Una sola riga: logo a sinistra, bottone del menu a destra; il menu aperto compare sotto,
    dentro lo stesso riquadro, che si allunga verso il basso.
-   --nav-height (120px) comprende anche i 12px sopra: le prime sezioni la usano per partire sotto.
+   --nav-height (76px) = 12px sopra + riga di 64px: le prime sezioni la usano per partire sotto.
    Contrasti sul bordeaux: crema 12,9:1; terracotta (hover e focus) 3,0:1, sotto 4,5:1 */
 header {
-  position: fixed;
+  position: absolute;
   top: 12px;
   left: 12px;
   right: 12px;
@@ -161,21 +163,20 @@ header {
   padding: 0 calc(1.25rem - 12px);
 }
 
-/* colonna centrata: logo, bottone, menu */
+/* una riga: logo a sinistra e bottone a destra, centrati in verticale.
+   flex-wrap: il menu aperto (largo 100%) va a capo e compare sotto la riga */
 .flex {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
 }
 
-/* riga del logo, con la linea crema sotto (56px, linea compresa) */
+/* la riga è alta 64px: la dà il contenitore del logo (logo di 44px centrato) */
 .logo {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 56px;
-  border-bottom: 1px solid var(--base);
+  height: 64px;
 }
 
 .logo a {
@@ -194,13 +195,13 @@ header {
 }
 
 /* il contenitore di menu e bottone non fa da scatola: menu e bottone
-   si dispongono direttamente nella colonna del riquadro */
+   si dispongono direttamente nella riga del riquadro */
 .menubottom {
   display: contents;
 }
 
 
-/* menu a tendina: nascosto finché non si tocca il bottone, poi si apre sotto il bottone.
+/* menu a tendina: nascosto finché non si tocca il bottone, poi si apre sotto la riga, con una linea sopra.
    order: 3 lo manda dopo il bottone, anche se nell'HTML viene prima.
    max-height e overflow-y: se le voci non ci stanno (telefono in orizzontale), il menu scorre */
 .menu {
@@ -328,7 +329,6 @@ header {
   justify-content: center;
   width: 44px;
   height: 44px;
-  margin: 4px 0;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -2453,6 +2453,11 @@ header {
     --nav-height: 165px;
   }
 
+  /* qui la navbar è fissa e copre il contenuto: i link interni si fermano sotto di lei */
+  section[id] {
+    scroll-margin-top: var(--nav-height);
+  }
+
 
   /* header e menu: sfondo bordeaux, attaccato al bordo alto e largo tutta la pagina.
      In alto il logo centrato con il payoff, poi una linea crema da un bordo all'altro,
@@ -2461,6 +2466,7 @@ header {
   /* fissa in alto, sempre della stessa misura. L'ombra compare solo quando la pagina
      è scorsa sotto (classe .scorsa, la aggiunge js/menu.js), per staccarla dal contenuto */
   header {
+    position: fixed;
     top: 0;
     left: 0;
     right: 0;
@@ -2477,11 +2483,21 @@ header {
     padding: 0;
   }
 
+  /* su desktop tutto in colonna: logo, linea, riga delle voci */
+  .flex {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
   /* logo alto 80px, come nel footer su desktop. Il file ha già circa 14px di vuoto sopra e sotto il disegno:
-     8px + 14px fanno circa 22px sopra la scritta, 2px + 14px circa 16px tra il payoff e la linea */
+     8px + 14px fanno circa 22px sopra la scritta, 2px + 14px circa 16px tra il payoff e la linea.
+     La linea crema sotto il logo, da un bordo all'altro, c'è solo su desktop */
   .logo {
+    justify-content: center;
+    width: 100%;
     height: auto;
     padding: 8px 0 2px;
+    border-bottom: 1px solid var(--base);
   }
 
   .logo img {
