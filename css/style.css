@@ -163,22 +163,24 @@ header {
   padding: 0 calc(1.25rem - 12px);
 }
 
-/* una riga: logo a sinistra e bottone a destra, centrati in verticale.
-   flex-wrap: il menu aperto (largo 100%) va a capo e compare sotto la riga */
+/* riga di 64px: monogramma a sinistra, logo completo al centro, bottone del menu a destra.
+   Griglia a tre colonne 1fr auto 1fr: le due colonne laterali sono sempre uguali,
+   quindi il logo sta al centro esatto del riquadro, qualunque sia la larghezza
+   di monogramma e bottone. Il menu aperto occupa la seconda riga, da un bordo all'altro */
 .flex {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: 64px auto;
   align-items: center;
 }
 
-/* la riga è alta 64px: la dà il contenitore del logo (logo di 44px centrato) */
+/* il contenitore del logo non fa da scatola: monogramma e logo completo
+   entrano direttamente nella griglia */
 .logo {
-  display: flex;
-  align-items: center;
-  height: 64px;
+  display: contents;
 }
 
+/* display: flex toglie lo spazio che il browser lascia sotto le immagini in riga */
 .logo a {
   display: flex;
 }
@@ -188,15 +190,28 @@ header {
   outline-offset: 2px;
 }
 
-/* <picture>: sotto i 1200px mostra il monogramma crema (monogramma-crema.svg),
-   da 1200px il logo completo del footer (logo-footer.png). display: flex toglie
-   lo spazio che il browser lascia sotto le immagini in riga */
-.logo picture {
-  display: flex;
+/* monogramma crema (monogramma-crema.svg), 40px, nella prima colonna.
+   Ripete il link alla home: nell'HTML è nascosto ai lettori di schermo e a Tab */
+.logo-monogramma {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
 }
 
-/* monogramma alto 40px, centrato in verticale nella riga di 64px */
-.logo-mobile {
+.logo-monogramma img {
+  height: 40px;
+}
+
+/* logo completo (logo-footer.png), 40px, nella colonna centrale.
+   A 40px è largo circa 135px: su uno schermo di 360px restano circa 90px per lato,
+   abbastanza per monogramma (40px) e bottone (44px) senza toccarsi */
+.logo-completo {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+}
+
+.logo-completo img {
   height: 40px;
 }
 
@@ -208,10 +223,13 @@ header {
 
 
 /* menu a tendina: nascosto finché non si tocca il bottone, poi si apre sotto la riga, con una linea sopra.
-   order: 3 lo manda dopo il bottone, anche se nell'HTML viene prima.
+   Nella griglia sta nella seconda riga e prende tutte e tre le colonne.
+   order: 3 serve su desktop, dove la navbar è una colonna flex: lo manda dopo il logo.
    max-height e overflow-y: se le voci non ci stanno (telefono in orizzontale), il menu scorre */
 .menu {
   display: none;
+  grid-column: 1 / -1;
+  grid-row: 2;
   order: 3;
   width: 100%;
   max-height: calc(100svh - var(--nav-height) - 24px);
@@ -328,8 +346,11 @@ header {
 
 
 /* bottone del menu: due lineette crema (hamburger), area da toccare di 44px.
-   Sta in una riga di 52px sotto la linea del logo */
+   Sta nella terza colonna della griglia, allineato a destra */
 .toggleMenu {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2489,24 +2510,32 @@ header {
     padding: 0;
   }
 
-  /* su desktop tutto in colonna: logo, linea, riga delle voci */
+  /* su desktop niente griglia: tutto in colonna, logo, linea, riga delle voci */
   .flex {
+    display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
   }
 
-  /* logo alto 80px, come nel footer su desktop. Qui il <picture> mostra logo-footer.png al posto del monogramma. Il file ha già circa 14px di vuoto sopra e sotto il disegno:
+  /* logo alto 80px, come nel footer su desktop. Il file ha già circa 14px di vuoto sopra e sotto il disegno:
      8px + 14px fanno circa 22px sopra la scritta, 2px + 14px circa 16px tra il payoff e la linea.
      La linea crema sotto il logo, da un bordo all'altro, c'è solo su desktop */
   .logo {
+    display: flex;
+    align-items: center;
     justify-content: center;
     width: 100%;
-    height: auto;
     padding: 8px 0 2px;
     border-bottom: 1px solid var(--base);
   }
 
-  .logo img {
+  /* su desktop il monogramma non serve: resta solo il logo completo.
+     .logo davanti serve a battere .logo a { display: flex }, che altrimenti lo rimostrerebbe */
+  .logo .logo-monogramma {
+    display: none;
+  }
+
+  .logo-completo img {
     height: 80px;
   }
 

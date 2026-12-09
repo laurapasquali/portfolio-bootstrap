@@ -27,7 +27,7 @@
   <link href="css/bootstrap.min.css" rel="stylesheet" />
 
   <!-- prima gli stili comuni a tutto il sito, poi quelli della sola home -->
-  <link rel="stylesheet" href="css/style.css?v=16" />
+  <link rel="stylesheet" href="css/style.css?v=17" />
   <link rel="stylesheet" href="css/home.css?v=14" />
 
   <script src="js/lenis.min.js"></script>
@@ -49,12 +49,13 @@
       <div class="flex">
 
         <div class="logo">
-          <a href="index.html">
-            <!-- sotto i 1200px il monogramma crema, da 1200px il logo completo: il browser scarica solo quello che serve -->
-            <picture>
-              <source media="(min-width: 1200px)" srcset="img/logo-footer.png?v=2" width="1522" height="450">
-              <img src="img/monogramma-crema.svg" alt="Laura Pasquali, graphic designer" class="logo-mobile" width="1000" height="1000" />
-            </picture>
+          <!-- monogramma: solo sotto i 1200px. Ripete il link alla home, quindi è nascosto ai lettori di schermo (aria-hidden) e al tasto Tab (tabindex="-1") -->
+          <a href="index.html" class="logo-monogramma" aria-hidden="true" tabindex="-1">
+            <img src="img/monogramma-crema.svg" alt="" width="1000" height="1000" />
+          </a>
+          <!-- logo completo: al centro sotto i 1200px, in alto su desktop -->
+          <a href="index.html" class="logo-completo">
+            <img src="img/logo-footer.png?v=2" alt="Laura Pasquali, graphic designer" width="1522" height="450" />
           </a>
         </div>
 
@@ -152,7 +153,7 @@
               <li>File per stampa e web, e call finale</li>
             </ul>
             <p class="pack-tempi">4-5 settimane</p>
-            <p class="pack-prezzo">1.900 €</p>
+            <p class="pack-prezzo">1.700 €</p>
             <a href="index.html#form" class="pack-bottone">Parliamone</a>
           </div>
         </article>
@@ -174,7 +175,7 @@
               <li>File per stampa e web, e call finale</li>
             </ul>
             <p class="pack-tempi">2-3 settimane</p>
-            <p class="pack-prezzo">1.100 €</p>
+            <p class="pack-prezzo">900 €</p>
             <a href="index.html#form" class="pack-bottone">Parliamone</a>
           </div>
         </article>
@@ -198,7 +199,7 @@
               <li>File per stampa e web, e call finale</li>
             </ul>
             <p class="pack-tempi">4-5 settimane</p>
-            <p class="pack-prezzo">2.000 €</p>
+            <p class="pack-prezzo">1.700 €</p>
             <a href="index.html#form" class="pack-bottone">Parliamone</a>
           </div>
         </article>
