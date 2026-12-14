@@ -47,17 +47,15 @@ if (document.documentElement.classList.contains("modo-aziende")) {
     principale.setAttribute("href", pagina404 ? "/progetti.html" : "progetti.html");
     principale.textContent = "Torna ai progetti";
 
-    if (pagina404) {
-      // 404.html: "Scrivimi" porta alla pagina contatti per le aziende
-      const scrivimi = bottoni.querySelector('a[href$="#form"]');
-      if (scrivimi) scrivimi.setAttribute("href", "/contatti-aziende.html");
-    } else {
-      // grazie.html: "Guarda i progetti" diventa "Chi sono", verso la pagina per le aziende
-      const progetti = bottoni.querySelector('.grazie-bottone-contorno[href="progetti.html"]');
-      if (progetti) {
-        progetti.setAttribute("href", "chi-sono-aziende.html");
-        progetti.textContent = "Chi sono";
-      }
+    // "Guarda i progetti" diventa "Chi sono", verso la pagina per le aziende (in tutte e due le pagine)
+    const progetti = bottoni.querySelector('.grazie-bottone-contorno[href$="progetti.html"]');
+    if (progetti) {
+      progetti.setAttribute("href", pagina404 ? "/chi-sono-aziende.html" : "chi-sono-aziende.html");
+      progetti.textContent = "Chi sono";
     }
+
+    // solo 404.html: "Scrivimi" porta alla pagina contatti per le aziende
+    const scrivimi = bottoni.querySelector('a[href$="#form"]');
+    if (scrivimi) scrivimi.setAttribute("href", "/contatti-aziende.html");
   }
 }
