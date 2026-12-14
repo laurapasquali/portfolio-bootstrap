@@ -1482,7 +1482,7 @@ header {
   margin: 0 auto 2rem;
 }
 
-/* link nel testo (l'email in chi-sono-aziende.html): crema e sottolineato,
+/* link nel testo (LinkedIn e Behance in chi-sono-aziende.html): crema e sottolineati,
    altrimenti prende il blu di Bootstrap */
 .about-sezione-bordeaux .about-testo a {
   color: var(--base);
@@ -1518,6 +1518,71 @@ header {
 .about-bottone:focus-visible {
   outline: 2px solid var(--base);
   outline-offset: 3px;
+}
+
+/* chi-sono-aziende.html, chiusura: due pulsanti affiancati, che vanno a capo se non ci stanno */
+.about-bottoni {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* secondo pulsante ("Scrivimi"): solo il bordo crema; hover crema pieno con testo navy */
+.about-bottone-contorno {
+  background-color: transparent;
+  border: 2px solid var(--base);
+}
+
+.about-bottone-contorno:hover {
+  background-color: var(--base);
+  color: var(--navy);
+}
+
+/* chi-sono-aziende.html, competenze: etichette a pillola bordeaux sul fondo crema scuro */
+.about-pillole {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.5rem;
+}
+
+.about-pillole li {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--burgundy);
+  border: 1.5px solid var(--burgundy);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+}
+
+/* chi-sono-aziende.html, software: categoria in Lora, elenco sotto.
+   margin azzera quelli di Bootstrap su dl, dt e dd */
+.about-software {
+  margin: 0 0 1.5rem;
+}
+
+.about-software dt {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: normal;
+  color: var(--burgundy);
+  margin: 1rem 0 0;
+}
+
+.about-software dt:first-child {
+  margin-top: 0;
+}
+
+.about-software dd {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--burgundy);
+  margin: 0.25rem 0 0;
 }
 
 
@@ -2391,6 +2456,24 @@ header {
 .modo-aziende .menu .prenotaunacalltendina,
 .modo-aziende .about-invito {
   display: none;
+}
+
+/* progetti.html: pulsante "Scarica portfolio e CV (PDF)" sotto l'introduzione.
+   Nascosto nel sito normale, visibile e centrato solo in modalità aziende.
+   Sta dopo .about-bottone, quindi a parità di specificità vince questo display */
+.progetti-pdf {
+  display: none;
+}
+
+.modo-aziende .progetti-pdf {
+  display: flex;
+  width: fit-content;
+  margin: 1.5rem auto 0;
+}
+
+/* sul fondo crema il contorno crema di .about-bottone non si vedrebbe */
+.progetti-pdf:focus-visible {
+  outline-color: var(--burgundy);
 }
 
 

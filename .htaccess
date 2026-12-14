@@ -62,6 +62,16 @@ ErrorDocument 404 /404.html
 Options -Indexes
 
 
+# ---- 5b. PDF fuori da Google ----
+# i PDF (come documenti/portfolio-cv-laura-pasquali.pdf) si aprono e si scaricano normalmente,
+# ma Google non li mostra nei risultati. È l'equivalente del meta noindex delle pagine HTML
+<IfModule mod_headers.c>
+  <FilesMatch "\.pdf$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+</IfModule>
+
+
 # ---- 6. cache del browser ----
 # il browser tiene in memoria i file che cambiano di rado, così le pagine si caricano prima.
 # Durate: font 1 anno, immagini 1 mese, CSS e JavaScript 1 settimana, HTML nessuna cache.
