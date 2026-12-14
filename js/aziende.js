@@ -17,11 +17,12 @@ if (document.documentElement.classList.contains("modo-aziende")) {
     link.setAttribute("href", dallaRadice ? "/progetti.html" : "progetti.html");
   });
 
-  /* pagine di progetto: il blocco finale invita a scrivere, invece che al modulo della home */
-  const invito = document.querySelector(".pg-cta");
+  /* pagine di progetto (.pg-cta) e progetti.html (.progetti-cta): il blocco finale
+     invita a scrivere, invece che al modulo della home */
+  const invito = document.querySelector(".pg-cta, .progetti-cta");
   if (invito) {
     invito.querySelector("h2").textContent = "Ti piacerebbe lavorare insieme?";
-    const bottone = invito.querySelector(".pg-bottone");
+    const bottone = invito.querySelector(".pg-bottone, .prenota-cta");
     bottone.setAttribute("href", "mailto:info@laurapasquali.it");
     bottone.textContent = "Scrivimi";
   }

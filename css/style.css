@@ -2375,9 +2375,10 @@ header {
 
 /* modalità aziende (link /aziende): la classe modo-aziende su <html> la mette
    lo script nell'head di ogni pagina; link e testi li cambia js/aziende.js.
-   Nel menu restano solo Chi sono e Progetti */
+   Nel menu restano solo Chi sono e Progetti; in aboutme.html sparisce l'invito finale */
 .modo-aziende .menu li:has(> a[href$="#come-lavoro"]),
-.modo-aziende .menu .prenotaunacalltendina {
+.modo-aziende .menu .prenotaunacalltendina,
+.modo-aziende .about-invito {
   display: none;
 }
 
