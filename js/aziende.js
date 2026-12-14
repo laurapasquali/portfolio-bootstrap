@@ -34,4 +34,30 @@ if (document.documentElement.classList.contains("modo-aziende")) {
     bottone.setAttribute("href", "contatti-aziende.html");
     bottone.textContent = "Scrivimi";
   }
+
+  /* grazie.html e 404.html: i pulsanti sotto il messaggio non portano alla home.
+     Le due pagine si riconoscono dai percorsi: 404.html li scrive dalla radice ("/"),
+     perché il server la mostra a qualsiasi indirizzo; grazie.html usa percorsi relativi */
+  const bottoni = document.querySelector(".grazie-bottoni");
+  if (bottoni) {
+    const principale = bottoni.querySelector(".grazie-bottone");
+    const pagina404 = principale.getAttribute("href").startsWith("/");
+
+    // "Torna alla home" diventa "Torna ai progetti", in tutte e due le pagine
+    principale.setAttribute("href", pagina404 ? "/progetti.html" : "progetti.html");
+    principale.textContent = "Torna ai progetti";
+
+    if (pagina404) {
+      // 404.html: "Scrivimi" porta alla pagina contatti per le aziende
+      const scrivimi = bottoni.querySelector('a[href$="#form"]');
+      if (scrivimi) scrivimi.setAttribute("href", "/contatti-aziende.html");
+    } else {
+      // grazie.html: "Guarda i progetti" diventa "Chi sono", verso la pagina per le aziende
+      const progetti = bottoni.querySelector('.grazie-bottone-contorno[href="progetti.html"]');
+      if (progetti) {
+        progetti.setAttribute("href", "chi-sono-aziende.html");
+        progetti.textContent = "Chi sono";
+      }
+    }
+  }
 }
