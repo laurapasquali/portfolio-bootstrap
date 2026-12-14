@@ -27,19 +27,19 @@
   <link rel="icon" href="img/favicon/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
 
-  <!-- modalità aziende (link /aziende): se nell'indirizzo c'è per=aziende, o se la pagina è chi-sono-aziende.html, la salva per questa scheda
+  <!-- modalità aziende (link /aziende): se nell'indirizzo c'è per=aziende, o se la pagina è una delle pagine per le aziende (…-aziende.html), la salva per questa scheda
        e mette la classe modo-aziende su <html>. Sta prima del CSS, così le parti nascoste
        non compaiono neanche per un attimo. Il resto lo fa js/aziende.js -->
   <script>
     try {
-      if (new URLSearchParams(location.search).get("per") === "aziende" || location.pathname.includes("chi-sono-aziende")) sessionStorage.setItem("modo", "aziende");
+      if (new URLSearchParams(location.search).get("per") === "aziende" || location.pathname.includes("-aziende")) sessionStorage.setItem("modo", "aziende");
       if (sessionStorage.getItem("modo") === "aziende") document.documentElement.classList.add("modo-aziende");
     } catch (e) {}
   </script>
   <link href="css/bootstrap.min.css" rel="stylesheet" />
 
   <!-- prima gli stili comuni a tutto il sito, poi quelli della sola home -->
-  <link rel="stylesheet" href="css/style.css?v=20" />
+  <link rel="stylesheet" href="css/style.css?v=21" />
   <link rel="stylesheet" href="css/home.css?v=14" />
 
   <script src="js/lenis.min.js"></script>
@@ -80,6 +80,7 @@
               <li><a href="chi-sono-aziende.html" aria-current="page">Chi sono</a></li>
               <li><a href="progetti.html">Progetti</a></li>
               <li><a href="index.html#come-lavoro">Come lavoro</a></li>
+              <li class="menu-aziende"><a href="contatti-aziende.html">Contatti</a></li>
             </ul>
 
             <!-- "Facciamo una chiacchierata": bottone nel menu a tendina (mobile e tablet), ultimo elemento della riga su desktop -->
@@ -306,7 +307,7 @@
       <p class="about-testo">Nel portfolio trovi i progetti completi e il CV. Per qualsiasi domanda, scrivimi.</p>
       <div class="about-bottoni">
         <a href="documenti/portfolio-cv-laura-pasquali.pdf" target="_blank" rel="noopener" class="about-bottone">Scarica portfolio e CV (PDF)</a>
-        <a href="mailto:info@laurapasquali.it" class="about-bottone about-bottone-contorno">Scrivimi</a>
+        <a href="contatti-aziende.html" class="about-bottone about-bottone-contorno">Scrivimi</a>
       </div>
       <p class="about-testo">
         <a href="https://www.linkedin.com/in/laura-pasquali" target="_blank" rel="noopener">LinkedIn</a>
@@ -386,6 +387,6 @@
 
 
   <script src="js/menu.js?v=3"></script>
-  <script src="js/aziende.js?v=2"></script>
+  <script src="js/aziende.js?v=3"></script>
 </body>
 </html>

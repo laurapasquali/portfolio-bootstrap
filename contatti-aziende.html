@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="it" class="modo-aziende">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- pagina contatti per le aziende: si raggiunge dal menu in modalità aziende (link /aziende).
+       La classe modo-aziende è già scritta su <html>: la pagina è sempre in modalità aziende.
+       Fuori da Google (noindex) e fuori da sitemap.xml -->
+  <title>Contatti | Laura Pasquali, graphic designer per agenzie e aziende</title>
+  <meta name="description" content="Scrivimi per una collaborazione o per qualsiasi domanda: ti rispondo entro due giorni lavorativi." />
+  <meta name="robots" content="noindex" />
+
+  <!-- anteprima per i social (Open Graph): è quella che compare quando il link viene condiviso.
+       og:image: DA SOSTITUIRE con l'immagine 1200x630 quando è pronta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Laura Pasquali" />
+  <meta property="og:title" content="Contatti | Laura Pasquali, graphic designer per agenzie e aziende" />
+  <meta property="og:description" content="Scrivimi per una collaborazione o per qualsiasi domanda: ti rispondo entro due giorni lavorativi." />
+  <meta property="og:url" content="https://laurapasquali.it/contatti-aziende.html" />
+  <meta property="og:image" content="https://laurapasquali.it/img/anteprima-social.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- icona del sito nella scheda del browser e sulla schermata home del telefono -->
+  <link rel="icon" href="img/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
+
+  <!-- modalità aziende (link /aziende): se nell'indirizzo c'è per=aziende, o se la pagina è una delle pagine per le aziende (…-aziende.html), la salva per questa scheda
+       e mette la classe modo-aziende su <html>. Sta prima del CSS, così le parti nascoste
+       non compaiono neanche per un attimo. Il resto lo fa js/aziende.js -->
+  <script>
+    try {
+      if (new URLSearchParams(location.search).get("per") === "aziende" || location.pathname.includes("-aziende")) sessionStorage.setItem("modo", "aziende");
+      if (sessionStorage.getItem("modo") === "aziende") document.documentElement.classList.add("modo-aziende");
+    } catch (e) {}
+  </script>
+  <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- prima gli stili comuni a tutto il sito, poi quelli della home (qui servono per il modulo) -->
+  <link rel="stylesheet" href="css/style.css?v=21" />
+  <link rel="stylesheet" href="css/home.css?v=14" />
+
+  <script src="js/lenis.min.js"></script>
+  <script>
+    const lenis = new Lenis();
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  </script>
+
+</head>
+
+<body>
+
+  <header>
+    <div class="container-full">
+      <div class="flex">
+
+        <!-- in modalità aziende il logo porta ai progetti, non alla home -->
+        <div class="logo">
+          <!-- monogramma: solo sotto i 1200px. Ripete il link del logo, quindi è nascosto ai lettori di schermo (aria-hidden) e al tasto Tab (tabindex="-1") -->
+          <a href="progetti.html" class="logo-monogramma" aria-hidden="true" tabindex="-1">
+            <img src="img/monogramma-crema.svg" alt="" width="1000" height="1000" />
+          </a>
+          <!-- logo completo: al centro sotto i 1200px, in alto su desktop -->
+          <a href="progetti.html" class="logo-completo">
+            <img src="img/logo-footer.png?v=2" alt="Laura Pasquali, graphic designer" width="1522" height="450" />
+          </a>
+        </div>
+
+        <div class="menubottom">
+          <!-- menu uguale alle altre pagine: "Come lavoro" e "Facciamo una chiacchierata"
+               li nasconde la classe modo-aziende (style.css) -->
+          <nav id="menu" class="menu">
+            <ul>
+              <li><a href="chi-sono-aziende.html">Chi sono</a></li>
+              <li><a href="progetti.html">Progetti</a></li>
+              <li><a href="index.html#come-lavoro">Come lavoro</a></li>
+              <li class="menu-aziende"><a href="contatti-aziende.html" aria-current="page">Contatti</a></li>
+            </ul>
+
+            <!-- "Facciamo una chiacchierata": bottone nel menu a tendina (mobile e tablet), ultimo elemento della riga su desktop -->
+            <a href="index.html#form" class="prenotaunacalltendina">Facciamo una chiacchierata</a>
+
+            <!-- social in fondo al menu a tendina (mobile e tablet) -->
+            <div class="menu-social">
+              <a href="https://www.behance.net/laurapasquali1" target="_blank" rel="noopener" aria-label="Behance">
+                <img src="img/behance.png" alt="Behance" width="30" height="30" />
+              </a>
+              <a href="https://www.linkedin.com/in/laura-pasquali" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <img src="img/linkedin.png" alt="LinkedIn" width="30" height="30" />
+              </a>
+            </div>
+          </nav>
+
+
+          <button class="toggleMenu" onclick="toggleMenu()" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
+            <span class="menu-icona" aria-hidden="true"></span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- contatti: titolo e testo, poi modulo a sinistra e contatti a destra (da 1200px),
+         uno sotto l'altro su telefono e tablet.
+         id="form": invia.php torna qui con ?errore=1#form se l'invio non riesce -->
+
+    <section class="about-sezione about-sezione-scura about-apertura" id="form">
+      <h1 class="about-titolo">Lavoriamo <em>insieme</em></h1>
+      <p class="about-testo">Scrivimi per una collaborazione o per qualsiasi domanda: ti rispondo entro due giorni lavorativi.</p>
+
+      <div class="row contatti-colonne">
+
+        <!-- modulo: stesso invia.php, stesse protezioni e stessi stili del modulo della home -->
+        <div class="col-12 col-xl-7">
+          <form class="home-modulo" action="invia.php" method="post">
+            <div class="home-modulo-campi">
+
+              <!-- antispam: campo invisibile che le persone lasciano vuoto, i bot lo compilano -->
+              <div class="campo-trappola" aria-hidden="true">
+                <label for="sito_web">Non compilare questo campo</label>
+                <input type="text" id="sito_web" name="sito_web" tabindex="-1" autocomplete="off">
+              </div>
+
+              <!-- antispam: momento in cui si apre la pagina, lo scrive lo script in fondo -->
+              <input type="hidden" id="caricato_il" name="caricato_il" value="">
+
+              <!-- dice a invia.php che il messaggio arriva da qui: in caso di errore torna a questa pagina -->
+              <input type="hidden" name="provenienza" value="aziende">
+
+
+              <div>
+                <label for="nome">Nome <span aria-hidden="true">*</span></label>
+                <input type="text" id="nome" name="nome" autocomplete="name" maxlength="100" required>
+              </div>
+
+              <div>
+                <label for="azienda">Azienda</label>
+                <input type="text" id="azienda" name="azienda" autocomplete="organization" maxlength="150">
+              </div>
+
+              <div class="home-modulo-intero">
+                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" maxlength="150" required>
+              </div>
+
+              <div class="home-modulo-intero">
+                <label for="messaggio">Messaggio <span aria-hidden="true">*</span></label>
+                <textarea id="messaggio" name="messaggio" maxlength="5000" required></textarea>
+              </div>
+
+              <div class="home-modulo-intero home-modulo-privacy">
+                <input type="checkbox" id="privacy" name="privacy" required>
+                <label for="privacy">Ho letto l'<a href="privacy.html">informativa sulla privacy</a>. <span aria-hidden="true">*</span></label>
+              </div>
+
+              <div class="home-modulo-intero">
+                <!-- compare solo se l'indirizzo contiene ?errore=1 (lo mostra lo script in fondo) -->
+                <p class="home-modulo-errore" id="moduloErrore" role="alert" hidden>Qualcosa non ha funzionato. Riprova, oppure scrivimi direttamente a <a href="mailto:info@laurapasquali.it">info@laurapasquali.it</a>.</p>
+                <button type="submit" class="home-btn">Invia la richiesta</button>
+                <p class="home-modulo-nota">* Campi obbligatori</p>
+              </div>
+
+            </div>
+          </form>
+        </div>
+
+        <!-- contatti diretti: email (con Copia, Gmail e Outlook), profili e portfolio -->
+        <div class="col-12 col-xl-5">
+          <div class="contatti-lista">
+
+            <div class="contatti-voce">
+              <h2 class="about-etichetta">Email</h2>
+              <!-- indirizzo e "Copia" sulla stessa riga; se non c'è spazio "Copia" va sotto -->
+              <div class="contatti-email-riga">
+                <a href="mailto:info@laurapasquali.it" class="contatti-email">info@laurapasquali.it</a>
+                <!-- "Copia" diventa "Copiato!" per due secondi (script in fondo).
+                     aria-live: i lettori di schermo leggono il cambio di testo -->
+                <button type="button" class="contatti-copia" aria-live="polite">Copia</button>
+              </div>
+            </div>
+
+            <div class="contatti-voce">
+              <ul class="contatti-link">
+                <li><a href="https://www.linkedin.com/in/laura-pasquali" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="https://www.behance.net/laurapasquali1" target="_blank" rel="noopener">Behance</a></li>
+              </ul>
+              <a href="documenti/portfolio-cv-laura-pasquali.pdf" target="_blank" rel="noopener" class="about-bottone">Scarica portfolio e CV (PDF)</a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container-fluid">
+      <div class="footer-content">
+
+        <div class="footer-logo">
+          <img src="img/logo-footer.png?v=2" alt="Laura Pasquali Graphic Designer" width="1522" height="450" loading="lazy" />
+        </div>
+
+        <hr class="footer-line">
+
+        <div class="footer-bottom">
+
+          <p class="footer-piva">P.iva 01506470457</p>
+
+          <a href="mailto:info@laurapasquali.it" class="footer-email">info@laurapasquali.it</a>
+
+          <p class="footer-legale">© <span id="anno">2026</span> Laura Pasquali · Tutti i diritti riservati<br><a href="privacy.html" class="footer-privacy">Privacy policy</a></p>
+
+          <div class="footer-social">
+            <a href="https://www.behance.net/laurapasquali1" target="_blank" rel="noopener" aria-label="Behance">
+              <img src="img/behance.png" alt="Behance" width="30" height="30" loading="lazy" />
+            </a>
+            <a href="https://www.linkedin.com/in/laura-pasquali" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <img src="img/linkedin.png" alt="LinkedIn" width="30" height="30" loading="lazy" />
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- torna su: resta fisso in basso a destra mentre la pagina scorre -->
+  <a href="#" class="torna-su" aria-label="Torna a inizio pagina">↑</a>
+
+  <!-- anno del copyright: si aggiorna da solo; se lo script non parte resta quello scritto nel footer.
+       Torna su: scorrimento morbido con Lenis; senza JavaScript il link # porta comunque in cima -->
+  <script>
+    {
+      const anno = document.getElementById('anno');
+      if (anno) anno.textContent = new Date().getFullYear();
+
+      const tornaSu = document.querySelector('.torna-su');
+      if (tornaSu) {
+        // compare dopo circa 400px di scorrimento
+        const mostraTornaSu = () => tornaSu.classList.toggle('visibile', window.scrollY > 400);
+        window.addEventListener('scroll', mostraTornaSu, { passive: true });
+        mostraTornaSu();
+
+        tornaSu.addEventListener('click', (evento) => {
+          evento.preventDefault();
+          // chi ha attivato "riduci movimento" torna su con un salto, senza animazione
+          const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (typeof lenis !== 'undefined') {
+            lenis.scrollTo(0, { immediate: ridotto });
+          } else {
+            window.scrollTo({ top: 0, behavior: ridotto ? 'auto' : 'smooth' });
+          }
+        });
+      }
+    }
+  </script>
+
+  <!-- modulo di contatto: segna quando si apre la pagina (antispam) e mostra l'errore se invia.php rimanda qui con ?errore=1
+       (uguale allo script del modulo in index.html) -->
+  <script>
+    {
+      const caricatoIl = document.getElementById('caricato_il');
+      if (caricatoIl) caricatoIl.value = Date.now();
+
+      const errore = document.getElementById('moduloErrore');
+      if (errore && new URLSearchParams(window.location.search).get('errore') === '1') {
+        errore.hidden = false;
+      }
+    }
+  </script>
+
+  <!-- bottone "Copia": copia l'indirizzo email e per due secondi dice "Copiato!".
+       navigator.clipboard funziona solo su https; se manca o non riesce,
+       l'alternativa è il vecchio metodo con un campo di testo invisibile -->
+  <script>
+    {
+      const bottoneCopia = document.querySelector('.contatti-copia');
+      const indirizzo = 'info@laurapasquali.it';
+      let attesa;
+
+      function copiaConCampo(testo) {
+        const campo = document.createElement('textarea');
+        campo.value = testo;
+        campo.setAttribute('readonly', '');
+        campo.style.position = 'fixed';
+        campo.style.opacity = '0';
+        document.body.appendChild(campo);
+        campo.select();
+        let riuscito = false;
+        try {
+          riuscito = document.execCommand('copy');
+        } catch (e) {}
+        campo.remove();
+        return riuscito;
+      }
+
+      if (bottoneCopia) {
+        bottoneCopia.addEventListener('click', async () => {
+          let riuscito = false;
+          try {
+            await navigator.clipboard.writeText(indirizzo);
+            riuscito = true;
+          } catch (e) {
+            riuscito = copiaConCampo(indirizzo);
+          }
+          if (!riuscito) return;
+
+          bottoneCopia.textContent = 'Copiato!';
+          clearTimeout(attesa);
+          attesa = setTimeout(() => { bottoneCopia.textContent = 'Copia'; }, 2000);
+        });
+      }
+    }
+  </script>
+
+
+  <script src="js/menu.js?v=3"></script>
+  <script src="js/aziende.js?v=3"></script>
+</body>
+</html>

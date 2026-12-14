@@ -1,11 +1,12 @@
 <?php
 /*
- * Riceve il modulo di contatto della home e lo invia a info@laurapasquali.it
- * tramite SMTP autenticato (PHPMailer).
+ * Riceve il modulo di contatto della home e quello di contatti-aziende.html
+ * e li invia a info@laurapasquali.it tramite SMTP autenticato (PHPMailer).
  *
  * Esiti:
  * - invio riuscito, oppure bot riconosciuto  -> grazie.html
  * - dati non validi, limite superato, errore -> index.html?errore=1#form
+ *   (contatti-aziende.html?errore=1#form se il messaggio arriva dal modulo per le aziende)
  *
  * Nei log scrivo solo il tipo di errore, mai i dati di chi scrive.
  */
@@ -15,7 +16,9 @@ use PHPMailer\PHPMailer\Exception;
 
 const PAGINA_GRAZIE = 'grazie.html';
 
-const PAGINA_ERRORE = 'index.html?errore=1#form';
+// le due pagine di errore possibili: indirizzi scritti qui, mai presi dal modulo
+const PAGINA_ERRORE_HOME    = 'index.html?errore=1#form';
+const PAGINA_ERRORE_AZIENDE = 'contatti-aziende.html?errore=1#form';
 
 const MAX_INVII_ORA = 5;
 const SECONDI_MINIMI = 3;
@@ -100,6 +103,13 @@ function invio_consentito(): bool
 }
 
 
+// ---- 0. da quale modulo arriva il messaggio ----
+// il campo nascosto "provenienza" vale "aziende" solo nel modulo di contatti-aziende.html.
+// Il suo valore non finisce mai nel redirect: serve solo a scegliere tra le due pagine qui sopra.
+// Qualsiasi altro valore (o il campo assente, come nel modulo della home) porta alla home come prima
+$da_aziende = campo('provenienza') === 'aziende';
+define('PAGINA_ERRORE', $da_aziende ? PAGINA_ERRORE_AZIENDE : PAGINA_ERRORE_HOME);
+
 // ---- 1. solo richieste POST ----
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     vai_a('index.html');
@@ -132,6 +142,7 @@ $nome      = pulisci_breve(campo('nome'));
 $email     = pulisci_breve(campo('email'));
 $attivita  = pulisci_breve(campo('attivita'));
 $sito      = pulisci_breve(campo('sito'));
+$azienda   = pulisci_breve(campo('azienda'));   // facoltativo, solo nel modulo per le aziende
 $messaggio = pulisci_messaggio(campo('messaggio'));
 $privacy   = campo('privacy') !== '';
 
@@ -144,6 +155,7 @@ $valido = $nome !== ''
     && mb_strlen($messaggio) <= 5000
     && mb_strlen($attivita) <= 150
     && mb_strlen($sito) <= 200
+    && mb_strlen($azienda) <= 150
     && filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
 
 if (!$valido) {
@@ -164,14 +176,27 @@ require __DIR__ . '/phpmailer/SMTP.php';
 // ---- 6. invio ----
 date_default_timezone_set('Europe/Rome');
 
-$corpo = "Nuova richiesta dal modulo di contatto di laurapasquali.it\n\n"
-    . "Nome: {$nome}\n"
-    . "Email: {$email}\n"
-    . "Attività: " . ($attivita !== '' ? $attivita : '-') . "\n"
-    . "Sito web: " . ($sito !== '' ? $sito : '-') . "\n"
-    . "Privacy: accettata\n"
-    . "Data e ora: " . date('d/m/Y H:i') . "\n\n"
-    . "Messaggio:\n{$messaggio}\n";
+if ($da_aziende) {
+    // modulo per le aziende: c'è "Azienda", non ci sono "Attività" e "Sito web".
+    // L'azienda va solo nel corpo dell'email, mai nell'oggetto o nelle intestazioni
+    $corpo = "Nuova richiesta dal modulo per le aziende di laurapasquali.it\n\n"
+        . "Nome: {$nome}\n"
+        . "Email: {$email}\n"
+        . "Azienda: " . ($azienda !== '' ? $azienda : '-') . "\n"
+        . "Privacy: accettata\n"
+        . "Data e ora: " . date('d/m/Y H:i') . "\n\n"
+        . "Messaggio:\n{$messaggio}\n";
+} else {
+    // modulo della home: testo invariato
+    $corpo = "Nuova richiesta dal modulo di contatto di laurapasquali.it\n\n"
+        . "Nome: {$nome}\n"
+        . "Email: {$email}\n"
+        . "Attività: " . ($attivita !== '' ? $attivita : '-') . "\n"
+        . "Sito web: " . ($sito !== '' ? $sito : '-') . "\n"
+        . "Privacy: accettata\n"
+        . "Data e ora: " . date('d/m/Y H:i') . "\n\n"
+        . "Messaggio:\n{$messaggio}\n";
+}
 
 $mail = new PHPMailer(true);
 

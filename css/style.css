@@ -1586,6 +1586,98 @@ header {
 }
 
 
+/* pagina contatti per le aziende (contatti-aziende.html).
+   Il modulo usa gli stili di home.css (.home-modulo); qui c'è la colonna dei contatti */
+
+/* su telefono e tablet la colonna sta sotto il modulo */
+.contatti-lista {
+  margin-top: 2.5rem;
+}
+
+/* riga sottile tra un gruppo e l'altro */
+.contatti-voce + .contatti-voce {
+  border-top: 1px solid var(--burgundy);
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+}
+
+/* indirizzo e "Copia" sulla stessa riga, centrati in verticale.
+   Se lo spazio non basta, "Copia" va a capo sotto l'indirizzo */
+.contatti-email-riga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+/* l'indirizzo per intero, in Lora; nowrap: non si spezza mai a metà */
+.contatti-email {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--burgundy);
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+
+.contatti-email:hover {
+  color: var(--terracotta);
+}
+
+/* "Copia": pillola con il bordo bordeaux, alta almeno 44px (comoda da toccare) */
+.contatti-copia {
+  min-height: 44px;
+  padding: 0.4rem 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--burgundy);
+  background-color: transparent;
+  border: 1.5px solid var(--burgundy);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.contatti-copia:hover {
+  background-color: var(--burgundy);
+  color: var(--base);
+}
+
+/* link in riga (LinkedIn e Behance): vanno a capo se non ci stanno */
+.contatti-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.contatti-link a {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--burgundy);
+  text-underline-offset: 0.2em;
+}
+
+.contatti-link a:hover {
+  color: var(--terracotta);
+}
+
+.contatti-lista .about-bottone {
+  margin-top: 1.5rem;
+}
+
+/* contorno di focus bordeaux: sul fondo chiaro quello crema di .about-bottone non si vedrebbe */
+.contatti-email:focus-visible,
+.contatti-copia:focus-visible,
+.contatti-link a:focus-visible,
+.contatti-lista .about-bottone:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+}
+
+
 /* pagina pacchetti */
 
 /* ogni sezione: fondo crema con la grana e i margini laterali del sito */
@@ -2451,10 +2543,15 @@ header {
 
 /* modalità aziende (link /aziende): la classe modo-aziende su <html> la mette
    lo script nell'head di ogni pagina; link e testi li cambia js/aziende.js.
-   Nel menu restano solo Chi sono e Progetti; in aboutme.html sparisce l'invito finale */
+   Nel menu restano Chi sono, Progetti e Contatti; in aboutme.html sparisce l'invito finale */
 .modo-aziende .menu li:has(> a[href$="#come-lavoro"]),
 .modo-aziende .menu .prenotaunacalltendina,
 .modo-aziende .about-invito {
+  display: none;
+}
+
+/* la voce "Contatti" (verso contatti-aziende.html) c'è solo in modalità aziende */
+html:not(.modo-aziende) .menu-aziende {
   display: none;
 }
 
@@ -3089,6 +3186,18 @@ header {
 
   .about-percorso p {
     font-size: 1rem;
+  }
+
+  /* contatti-aziende.html: su desktop .home-modulo perde il margine sopra (home.css),
+     quindi lo spazio dalla frase lo dà la riga delle due colonne */
+  .contatti-colonne {
+    margin-top: 2.5rem;
+  }
+
+  /* colonna dei contatti accanto al modulo, alla stessa altezza, staccata dal modulo */
+  .contatti-lista {
+    margin-top: 0;
+    padding-left: 1.5rem;
   }
 
 
