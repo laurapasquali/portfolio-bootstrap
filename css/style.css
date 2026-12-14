@@ -2372,7 +2372,16 @@ header {
   height: auto;
 }
 
- 
+
+/* modalità aziende (link /aziende): la classe modo-aziende su <html> la mette
+   lo script nell'head di ogni pagina; link e testi li cambia js/aziende.js.
+   Nel menu restano solo Chi sono e Progetti */
+.modo-aziende .menu li:has(> a[href$="#come-lavoro"]),
+.modo-aziende .menu .prenotaunacalltendina {
+  display: none;
+}
+
+
 /* =====================================================
    TABLET — min-width: 768px
    ===================================================== */
@@ -3113,6 +3122,14 @@ header {
     right: 2rem;
     bottom: 2rem;
     width: 52px;
+  }
+
+
+  /* modalità aziende: è il bottone "Facciamo una chiacchierata" (alto 38px) a dare
+     l'altezza alla riga del menu. Senza bottone la riga resta alta uguale,
+     così la navbar non si abbassa */
+  .modo-aziende .menu ul {
+    min-height: 38px;
   }
 
 }

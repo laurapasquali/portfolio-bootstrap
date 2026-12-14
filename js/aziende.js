@@ -1,0 +1,28 @@
+/* =====================================================
+   MODALITÀ AZIENDE (link laurapasquali.it/aziende), uguale in tutte le pagine
+   - il link /aziende porta a progetti.html?per=aziende (redirect nel .htaccess)
+   - lo script nell'head di ogni pagina salva la modalità in sessionStorage
+     e mette la classe "modo-aziende" su <html>: dura finché la scheda è aperta
+   - il CSS (style.css, sezione "modalità aziende") nasconde le voci del menu per i clienti
+   - questo file fa le modifiche che il CSS non può fare: cambia link e testi
+   Chi entra dal sito normale non ha la classe e vede tutto come prima.
+   ===================================================== */
+
+if (document.documentElement.classList.contains("modo-aziende")) {
+
+  /* logo (monogramma e logo completo): porta ai progetti invece che alla home.
+     404.html usa percorsi dalla radice ("/"), le altre pagine percorsi relativi */
+  document.querySelectorAll(".logo a").forEach((link) => {
+    const dallaRadice = link.getAttribute("href").startsWith("/");
+    link.setAttribute("href", dallaRadice ? "/progetti.html" : "progetti.html");
+  });
+
+  /* pagine di progetto: il blocco finale invita a scrivere, invece che al modulo della home */
+  const invito = document.querySelector(".pg-cta");
+  if (invito) {
+    invito.querySelector("h2").textContent = "Ti piacerebbe lavorare insieme?";
+    const bottone = invito.querySelector(".pg-bottone");
+    bottone.setAttribute("href", "mailto:info@laurapasquali.it");
+    bottone.textContent = "Scrivimi";
+  }
+}

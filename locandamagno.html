@@ -24,9 +24,18 @@
   <link rel="icon" href="img/favicon/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
 
+  <!-- modalità aziende (link /aziende): se nell'indirizzo c'è per=aziende la salva per questa scheda
+       e mette la classe modo-aziende su <html>. Sta prima del CSS, così le parti nascoste
+       non compaiono neanche per un attimo. Il resto lo fa js/aziende.js -->
+  <script>
+    try {
+      if (new URLSearchParams(location.search).get("per") === "aziende") sessionStorage.setItem("modo", "aziende");
+      if (sessionStorage.getItem("modo") === "aziende") document.documentElement.classList.add("modo-aziende");
+    } catch (e) {}
+  </script>
   <link href="css/bootstrap.min.css" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=17" />
+  <link rel="stylesheet" href="css/style.css?v=18" />
   <!-- stile comune alle pagine progetto (casi studio) -->
   <link rel="stylesheet" href="css/progetto.css?v=1" />
 
@@ -343,6 +352,7 @@
 
 
   <script src="js/menu.js?v=3"></script>
+  <script src="js/aziende.js?v=1"></script>
   <!-- pagine progetto: slider prima/dopo e comparsa dei blocchi allo scorrimento -->
   <script src="js/progetto.js?v=1" defer></script>
 </body>
