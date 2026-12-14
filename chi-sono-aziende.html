@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="it" class="modo-aziende">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- pagina "Chi sono" per le aziende: si raggiunge dal menu in modalità aziende (link /aziende).
+       La classe modo-aziende è già scritta su <html>: la pagina è sempre in modalità aziende.
+       Fuori da Google (noindex) e fuori da sitemap.xml.
+       I testi tra parentesi quadre sono segnaposto, DA SCRIVERE -->
+  <title>Chi sono | Laura Pasquali, graphic designer ad Aulla (MS)</title>
+  <meta name="description" content="[Descrizione della pagina, circa 150 caratteri]" />
+  <meta name="robots" content="noindex" />
+
+  <!-- anteprima per i social (Open Graph): è quella che compare quando il link viene condiviso.
+       og:image: DA SOSTITUIRE con l'immagine 1200x630 quando è pronta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Laura Pasquali" />
+  <meta property="og:title" content="Chi sono | Laura Pasquali, graphic designer ad Aulla (MS)" />
+  <meta property="og:description" content="[Descrizione della pagina, circa 150 caratteri]" />
+  <meta property="og:url" content="https://laurapasquali.it/chi-sono-aziende.html" />
+  <meta property="og:image" content="https://laurapasquali.it/img/anteprima-social.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- icona del sito nella scheda del browser e sulla schermata home del telefono -->
+  <link rel="icon" href="img/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
+
+  <!-- modalità aziende (link /aziende): se nell'indirizzo c'è per=aziende, o se la pagina è chi-sono-aziende.html, la salva per questa scheda
+       e mette la classe modo-aziende su <html>. Sta prima del CSS, così le parti nascoste
+       non compaiono neanche per un attimo. Il resto lo fa js/aziende.js -->
+  <script>
+    try {
+      if (new URLSearchParams(location.search).get("per") === "aziende" || location.pathname.includes("chi-sono-aziende")) sessionStorage.setItem("modo", "aziende");
+      if (sessionStorage.getItem("modo") === "aziende") document.documentElement.classList.add("modo-aziende");
+    } catch (e) {}
+  </script>
+  <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- prima gli stili comuni a tutto il sito, poi quelli della sola home -->
+  <link rel="stylesheet" href="css/style.css?v=19" />
+  <link rel="stylesheet" href="css/home.css?v=14" />
+
+  <script src="js/lenis.min.js"></script>
+  <script>
+    const lenis = new Lenis();
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  </script>
+
+</head>
+
+<body>
+
+  <header>
+    <div class="container-full">
+      <div class="flex">
+
+        <!-- in modalità aziende il logo porta ai progetti, non alla home -->
+        <div class="logo">
+          <!-- monogramma: solo sotto i 1200px. Ripete il link del logo, quindi è nascosto ai lettori di schermo (aria-hidden) e al tasto Tab (tabindex="-1") -->
+          <a href="progetti.html" class="logo-monogramma" aria-hidden="true" tabindex="-1">
+            <img src="img/monogramma-crema.svg" alt="" width="1000" height="1000" />
+          </a>
+          <!-- logo completo: al centro sotto i 1200px, in alto su desktop -->
+          <a href="progetti.html" class="logo-completo">
+            <img src="img/logo-footer.png?v=2" alt="Laura Pasquali, graphic designer" width="1522" height="450" />
+          </a>
+        </div>
+
+        <div class="menubottom">
+          <!-- menu uguale alle altre pagine: "Come lavoro" e "Facciamo una chiacchierata"
+               li nasconde la classe modo-aziende (style.css) -->
+          <nav id="menu" class="menu">
+            <ul>
+              <li><a href="chi-sono-aziende.html" aria-current="page">Chi sono</a></li>
+              <li><a href="progetti.html">Progetti</a></li>
+              <li><a href="index.html#come-lavoro">Come lavoro</a></li>
+            </ul>
+
+            <!-- "Facciamo una chiacchierata": bottone nel menu a tendina (mobile e tablet), ultimo elemento della riga su desktop -->
+            <a href="index.html#form" class="prenotaunacalltendina">Facciamo una chiacchierata</a>
+
+            <!-- social in fondo al menu a tendina (mobile e tablet) -->
+            <div class="menu-social">
+              <a href="https://www.behance.net/laurapasquali1" target="_blank" rel="noopener" aria-label="Behance">
+                <img src="img/behance.png" alt="Behance" width="30" height="30" />
+              </a>
+              <a href="https://www.linkedin.com/in/laura-pasquali" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <img src="img/linkedin.png" alt="LinkedIn" width="30" height="30" />
+              </a>
+            </div>
+          </nav>
+
+
+          <button class="toggleMenu" onclick="toggleMenu()" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
+            <span class="menu-icona" aria-hidden="true"></span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- 1. apertura: titolo, frase di presentazione e foto (come in aboutme.html) -->
+
+    <section class="about-sezione about-sezione-scura about-apertura" id="hero">
+      <div class="row align-items-center">
+
+        <div class="col-12 col-md-6">
+          <p class="about-etichetta">[Etichetta sopra il titolo]</p>
+          <h1 class="about-titolo">[Titolo]</h1>
+          <p class="about-testo">[Frase di presentazione]</p>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <figure class="about-figura">
+            <div class="about-foto">
+              <img src="img/decorazioni/cerchioarancione.svg" alt="" aria-hidden="true" class="about-foto-sole" width="558" height="558" />
+              <img src="img/decorazioni/arcoverde.svg" alt="" aria-hidden="true" class="about-foto-arco" width="500" height="750" />
+              <img src="img/aboutme2.jpg" alt="Laura Pasquali con la sua cagnolina Nina" class="about-ritratto" width="1920" height="1279" />
+            </div>
+            <figcaption class="about-didascalia">[Didascalia della foto]</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 2. percorso e formazione: testo a sinistra, elenco per anni a destra -->
+
+    <section class="about-sezione about-senza-grana">
+      <div class="row">
+
+        <div class="col-12 col-md-5">
+          <h2 class="about-titolo">[Titolo: percorso e formazione]</h2>
+          <p class="about-testo">[Testo sul percorso]</p>
+        </div>
+
+        <div class="col-12 col-md-6 offset-md-1">
+          <ul class="about-percorso">
+            <li>
+              <span class="about-anno">[Anni]</span>
+              <div>
+                <h3>[Scuola o corso]</h3>
+                <p>[Titolo di studio, città]</p>
+              </div>
+            </li>
+            <li>
+              <span class="about-anno">[Anni]</span>
+              <div>
+                <h3>[Scuola o corso]</h3>
+                <p>[Titolo di studio, città]</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 3. esperienze di lavoro: come la sezione "Esperienza" di aboutme.html -->
+
+    <section class="about-sezione about-sezione-scura">
+      <div class="row">
+
+        <div class="col-12 col-md-5">
+          <h2 class="about-titolo">[Titolo: esperienze di lavoro]</h2>
+          <p class="about-testo">[Testo introduttivo]</p>
+
+          <div class="about-trio" aria-hidden="true">
+            <span class="about-trio-arco"></span>
+            <span class="about-trio-cerchio"></span>
+            <span class="about-trio-mezzo"></span>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 offset-md-1">
+          <ul class="about-percorso">
+            <li>
+              <span class="about-anno">[Anni]</span>
+              <div>
+                <h3>[Azienda o ruolo]</h3>
+                <p>[Cosa hai fatto]</p>
+              </div>
+            </li>
+            <li>
+              <span class="about-anno">[Anni]</span>
+              <div>
+                <h3>[Azienda o ruolo]</h3>
+                <p>[Cosa hai fatto]</p>
+              </div>
+            </li>
+            <li>
+              <span class="about-anno">[Anni]</span>
+              <div>
+                <h3>[Azienda o ruolo]</h3>
+                <p>[Cosa hai fatto]</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- 4. competenze e software: tre riquadri con le forme, come "In cosa credo" di aboutme.html -->
+
+    <section class="about-sezione about-senza-grana">
+      <h2 class="about-titolo">[Titolo: competenze e software]</h2>
+
+      <ul class="about-valori">
+        <li>
+          <span class="about-forma about-forma-cerchio-terracotta" aria-hidden="true"></span>
+          <h3>[Gruppo di competenze]</h3>
+          <p>[Elenco]</p>
+        </li>
+        <li>
+          <span class="about-forma about-forma-arco-oliva" aria-hidden="true"></span>
+          <h3>[Software]</h3>
+          <p>[Elenco]</p>
+        </li>
+        <li>
+          <span class="about-forma about-forma-mezzo-bordeaux" aria-hidden="true"></span>
+          <h3>[Gruppo di competenze]</h3>
+          <p>[Elenco]</p>
+        </li>
+      </ul>
+    </section>
+
+
+    <!-- 5. contatto: email e pulsante per scaricare il CV.
+         "Scarica il CV": href="#" DA SOSTITUIRE con il percorso del PDF quando c'è -->
+
+    <section class="about-sezione about-sezione-bordeaux about-sezione-navy">
+      <img src="img/decorazioni/semicerchioverde.svg" alt="" aria-hidden="true" class="about-mezzo-sole" width="917" height="459" loading="lazy" />
+      <h2 class="about-titolo">[Titolo del contatto]</h2>
+      <p class="about-testo">[Testo del contatto]</p>
+      <p class="about-testo"><a href="mailto:info@laurapasquali.it">info@laurapasquali.it</a></p>
+      <a href="#" class="about-bottone">Scarica il CV</a>
+      <img src="img/decorazioni/stellaarancione.svg" alt="" aria-hidden="true" class="about-stella about-stella-destra" width="417" height="417" loading="lazy" />
+    </section>
+
+  </main>
+
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container-fluid">
+      <div class="footer-content">
+
+        <div class="footer-logo">
+          <img src="img/logo-footer.png?v=2" alt="Laura Pasquali Graphic Designer" width="1522" height="450" loading="lazy" />
+        </div>
+
+        <hr class="footer-line">
+
+        <div class="footer-bottom">
+
+          <p class="footer-piva">P.iva 01506470457</p>
+
+          <a href="mailto:info@laurapasquali.it" class="footer-email">info@laurapasquali.it</a>
+
+          <p class="footer-legale">© <span id="anno">2026</span> Laura Pasquali · Tutti i diritti riservati<br><a href="privacy.html" class="footer-privacy">Privacy policy</a></p>
+
+          <div class="footer-social">
+            <a href="https://www.behance.net/laurapasquali1" target="_blank" rel="noopener" aria-label="Behance">
+              <img src="img/behance.png" alt="Behance" width="30" height="30" loading="lazy" />
+            </a>
+            <a href="https://www.linkedin.com/in/laura-pasquali" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <img src="img/linkedin.png" alt="LinkedIn" width="30" height="30" loading="lazy" />
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- torna su: resta fisso in basso a destra mentre la pagina scorre -->
+  <a href="#" class="torna-su" aria-label="Torna a inizio pagina">↑</a>
+
+  <!-- anno del copyright: si aggiorna da solo; se lo script non parte resta quello scritto nel footer.
+       Torna su: scorrimento morbido con Lenis; senza JavaScript il link # porta comunque in cima -->
+  <script>
+    {
+      const anno = document.getElementById('anno');
+      if (anno) anno.textContent = new Date().getFullYear();
+
+      const tornaSu = document.querySelector('.torna-su');
+      if (tornaSu) {
+        // compare dopo circa 400px di scorrimento
+        const mostraTornaSu = () => tornaSu.classList.toggle('visibile', window.scrollY > 400);
+        window.addEventListener('scroll', mostraTornaSu, { passive: true });
+        mostraTornaSu();
+
+        tornaSu.addEventListener('click', (evento) => {
+          evento.preventDefault();
+          // chi ha attivato "riduci movimento" torna su con un salto, senza animazione
+          const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (typeof lenis !== 'undefined') {
+            lenis.scrollTo(0, { immediate: ridotto });
+          } else {
+            window.scrollTo({ top: 0, behavior: ridotto ? 'auto' : 'smooth' });
+          }
+        });
+      }
+    }
+  </script>
+
+
+  <script src="js/menu.js?v=3"></script>
+  <script src="js/aziende.js?v=2"></script>
+</body>
+</html>

@@ -1482,6 +1482,17 @@ header {
   margin: 0 auto 2rem;
 }
 
+/* link nel testo (l'email in chi-sono-aziende.html): crema e sottolineato,
+   altrimenti prende il blu di Bootstrap */
+.about-sezione-bordeaux .about-testo a {
+  color: var(--base);
+  text-underline-offset: 0.2em;
+}
+
+.about-sezione-bordeaux .about-testo a:hover {
+  color: var(--terracotta);
+}
+
 /* pulsante a pillola, alto almeno 52px */
 .about-bottone {
   display: inline-flex;

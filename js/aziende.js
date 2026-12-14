@@ -1,7 +1,8 @@
 /* =====================================================
    MODALITÀ AZIENDE (link laurapasquali.it/aziende), uguale in tutte le pagine
    - il link /aziende porta a progetti.html?per=aziende (redirect nel .htaccess)
-   - lo script nell'head di ogni pagina salva la modalità in sessionStorage
+   - lo script nell'head di ogni pagina salva la modalità in sessionStorage (con ?per=aziende
+     o aprendo chi-sono-aziende.html)
      e mette la classe "modo-aziende" su <html>: dura finché la scheda è aperta
    - il CSS (style.css, sezione "modalità aziende") nasconde le voci del menu per i clienti
    - questo file fa le modifiche che il CSS non può fare: cambia link e testi
@@ -15,6 +16,12 @@ if (document.documentElement.classList.contains("modo-aziende")) {
   document.querySelectorAll(".logo a").forEach((link) => {
     const dallaRadice = link.getAttribute("href").startsWith("/");
     link.setAttribute("href", dallaRadice ? "/progetti.html" : "progetti.html");
+  });
+
+  /* voce "Chi sono" del menu: porta alla pagina per le aziende invece che ad aboutme.html */
+  document.querySelectorAll('#menu a[href$="aboutme.html"]').forEach((link) => {
+    const dallaRadice = link.getAttribute("href").startsWith("/");
+    link.setAttribute("href", dallaRadice ? "/chi-sono-aziende.html" : "chi-sono-aziende.html");
   });
 
   /* pagine di progetto (.pg-cta) e progetti.html (.progetti-cta): il blocco finale
